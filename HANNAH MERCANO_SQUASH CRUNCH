@@ -808,7 +808,7 @@
             </div>
             <div class="hero-visual">
                 <!-- REPLACE WITH YOUR OWN PHOTO: images/hero-chips.jpg -->
-                <img src="https://github.com/balot-boop/SQUASH_CRUNCH/blob/main/6bd40760-80b2-4207-975e-fc85677aaa92.jpg?raw=true" alt="Golden triangular Squash Crunch chips">
+               ![image alt](https://github.com/balot-boop/SQUASH_CRUNCH/blob/main/6bd40760-80b2-4207-975e-fc85677aaa92.jpg?raw=true)
                 <div class="floating-price-tag">
                     <span>Baked Perfection</span>
                     <strong>₱65 / pack</strong>
