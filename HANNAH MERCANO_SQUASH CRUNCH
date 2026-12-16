@@ -1,1108 +1,1271 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Squash Crunch | Crunch Different</title>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --squash-gold: #F59E0B;
-            --squash-amber: #D97706;
-            --crunch-orange: #EA580C;
-            --crunch-red: #DC2626;
-            --leaf-green: #16A34A;
-            --leaf-dark: #14532D;
-            --cream-bg: #FFFDF7;
-            --warm-tint: #FEF3C7;
-            --dark-slate: #18181B;
-            --card-dark: #27272A;
-            --text-main: #1F2937;
-            --text-sub: #4B5563;
-            --shadow-soft: 0 12px 30px -8px rgba(217, 119, 6, 0.14);
-            --shadow-hover: 0 20px 40px -10px rgba(234, 88, 12, 0.25);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--cream-bg);
-            color: var(--text-main);
-            line-height: 1.65;
-            overflow-x: hidden;
-        }
-
-        h1, h2, h3, h4, .display-font {
-            font-family: 'Fredoka', sans-serif;
-            letter-spacing: -0.01em;
-        }
-
-        /* Subtle Background Dot Pattern */
-        .bg-dots {
-            background-image: radial-gradient(rgba(217, 119, 6, 0.16) 1.5px, transparent 1.5px);
-            background-size: 24px 24px;
-        }
-
-        /* Floating Glass Navbar */
-        nav {
-            background: rgba(255, 253, 247, 0.85);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(245, 158, 11, 0.15);
-            padding: 0.9rem 5%;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 1.65rem;
-            font-weight: 700;
-            background: linear-gradient(135deg, var(--squash-amber), var(--crunch-orange));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .logo-icon {
-            -webkit-text-fill-color: initial;
-            font-size: 1.7rem;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 1.8rem;
-            list-style: none;
-            align-items: center;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--text-main);
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: color 0.2s;
-            position: relative;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2.5px;
-            bottom: -4px;
-            left: 0;
-            background: var(--crunch-orange);
-            border-radius: 2px;
-            transition: width 0.25s ease;
-        }
-
-        .nav-links a:hover {
-            color: var(--crunch-orange);
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        .nav-cta {
-            background: linear-gradient(135deg, var(--squash-gold), var(--crunch-orange));
-            color: white !important;
-            padding: 0.55rem 1.3rem;
-            border-radius: 50px;
-            box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
-        }
-
-        .nav-cta::after {
-            display: none !important;
-        }
-
-        .menu-toggle {
-            display: none;
-            background: none;
-            border: none;
-            font-size: 1.8rem;
-            cursor: pointer;
-            color: var(--text-main);
-        }
-
-        /* Hero Section */
-        .hero-wrapper {
-            background: radial-gradient(circle at 85% 20%, rgba(254, 215, 170, 0.65) 0%, transparent 45%),
-                        radial-gradient(circle at 10% 80%, rgba(254, 243, 199, 0.85) 0%, transparent 50%),
-                        linear-gradient(180deg, #FFFBEB 0%, #FFFDF7 100%);
-            position: relative;
-            padding: 4.5rem 5% 5.5rem 5%;
-        }
-
-        .hero {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 3.5rem;
-            align-items: center;
-        }
-
-        .pill-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: linear-gradient(135deg, #FEF3C7, #FFEDD5);
-            border: 1px solid rgba(245, 158, 11, 0.35);
-            color: var(--crunch-orange);
-            padding: 0.45rem 1.1rem;
-            border-radius: 50px;
-            font-weight: 800;
-            font-size: 0.82rem;
-            margin-bottom: 1.2rem;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-        }
-
-        .hero h1 {
-            font-size: 3.4rem;
-            line-height: 1.12;
-            color: var(--dark-slate);
-            margin-bottom: 1rem;
-        }
-
-        .hero h1 span {
-            background: linear-gradient(135deg, var(--squash-amber), var(--crunch-orange));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero-tagline {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: var(--leaf-green);
-            margin-bottom: 1rem;
-        }
-
-        .hero p {
-            color: var(--text-sub);
-            margin-bottom: 1.1rem;
-            font-size: 1.06rem;
-        }
-
-        .hero-actions {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-            margin-top: 1.6rem;
-        }
-
-        .btn-primary {
-            display: inline-block;
-            background: linear-gradient(135deg, var(--squash-gold), var(--crunch-orange));
-            color: white;
-            padding: 0.95rem 2.1rem;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 700;
-            transition: transform 0.25s, box-shadow 0.25s;
-            box-shadow: 0 8px 20px rgba(234, 88, 12, 0.3);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 26px rgba(234, 88, 12, 0.4);
-        }
-
-        .btn-secondary {
-            display: inline-block;
-            background: white;
-            color: var(--text-main);
-            border: 2px solid #FDE68A;
-            padding: 0.9rem 1.9rem;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 700;
-            transition: all 0.25s;
-        }
-
-        .btn-secondary:hover {
-            border-color: var(--squash-gold);
-            background: #FFFBEB;
-        }
-
-        .hero-visual {
-            position: relative;
-        }
-
-        .hero-visual::before {
-            content: '';
-            position: absolute;
-            inset: -14px;
-            background: linear-gradient(135deg, var(--squash-gold), var(--crunch-orange));
-            border-radius: 32px;
-            transform: rotate(3deg);
-            z-index: 0;
-            opacity: 0.22;
-        }
-
-        .hero-visual img {
-            position: relative;
-            z-index: 1;
-            width: 100%;
-            border-radius: 26px;
-            box-shadow: 0 20px 45px rgba(0,0,0,0.14);
-            object-fit: cover;
-            border: 5px solid white;
-            transition: transform 0.35s ease;
-        }
-
-        .hero-visual:hover img {
-            transform: scale(1.02) rotate(-1deg);
-        }
-
-        .floating-price-tag {
-            position: absolute;
-            bottom: -18px;
-            left: -18px;
-            z-index: 2;
-            background: var(--dark-slate);
-            color: white;
-            padding: 0.9rem 1.4rem;
-            border-radius: 18px;
-            box-shadow: 0 12px 25px rgba(0,0,0,0.2);
-            border: 2px solid var(--squash-gold);
-            text-align: center;
-        }
-
-        .floating-price-tag span {
-            display: block;
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            color: #FDE68A;
-            font-weight: 700;
-        }
-
-        .floating-price-tag strong {
-            font-family: 'Fredoka', sans-serif;
-            font-size: 1.5rem;
-            color: white;
-        }
-
-        /* Section Containers */
-        section {
-            padding: 5rem 5%;
-            position: relative;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .section-header {
-            text-align: center;
-            max-width: 720px;
-            margin: 0 auto 3.5rem auto;
-        }
-
-        .section-header h2 {
-            font-size: 2.6rem;
-            color: var(--dark-slate);
-            margin-bottom: 0.6rem;
-        }
-
-        .section-header p {
-            color: var(--text-sub);
-            font-size: 1.12rem;
-        }
-
-        /* About Section */
-        .about-section {
-            background: linear-gradient(180deg, #FFFFFF 0%, #FFFBEB 100%);
-        }
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 0.95fr 1.05fr;
-            gap: 3.5rem;
-            align-items: center;
-            margin-bottom: 3.5rem;
-        }
-
-        .about-img img {
-            width: 100%;
-            border-radius: 24px;
-            box-shadow: var(--shadow-soft);
-            border: 4px solid #FEF3C7;
-        }
-
-        .about-text p {
-            margin-bottom: 1.1rem;
-            font-size: 1.06rem;
-            color: var(--text-sub);
-        }
-
-        .mv-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-        }
-
-        .mv-card {
-            background: white;
-            padding: 2.2rem;
-            border-radius: 22px;
-            box-shadow: var(--shadow-soft);
-            border-top: 6px solid var(--squash-gold);
-            transition: transform 0.25s;
-        }
-
-        .mv-card:hover {
-            transform: translateY(-4px);
-        }
-
-        .mv-card.vision {
-            border-top-color: var(--leaf-green);
-        }
-
-        .mv-card h3 {
-            font-size: 1.55rem;
-            margin-bottom: 0.75rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        /* What Makes Us Special */
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .feature-card {
-            background: white;
-            padding: 2rem 1.5rem;
-            border-radius: 22px;
-            box-shadow: var(--shadow-soft);
-            border: 1px solid rgba(245, 158, 11, 0.15);
-            text-align: center;
-            transition: all 0.25s ease;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-7px);
-            box-shadow: var(--shadow-hover);
-            border-color: var(--squash-gold);
-        }
-
-        .feature-icon-wrap {
-            width: 64px;
-            height: 64px;
-            margin: 0 auto 1.1rem auto;
-            background: linear-gradient(135deg, #FEF3C7, #FFEDD5);
-            border-radius: 18px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-        }
-
-        .feature-card h3 {
-            font-size: 1.2rem;
-            margin-bottom: 0.5rem;
-            color: var(--dark-slate);
-        }
-
-        .feature-card p {
-            font-size: 0.95rem;
-            color: var(--text-sub);
-        }
-
-        /* Flavors Section */
-        .flavors-section {
-            background: linear-gradient(180deg, #FFF7ED 0%, #FFFBEB 100%);
-        }
-
-        .flavors-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-            gap: 2.2rem;
-        }
-
-        .flavor-card {
-            background: white;
-            border-radius: 24px;
-            overflow: hidden;
-            box-shadow: var(--shadow-soft);
-            transition: all 0.3s ease;
-            border: 2px solid transparent;
-        }
-
-        .flavor-card:hover {
-            transform: translateY(-8px);
-            box-shadow: var(--shadow-hover);
-        }
-
-        .flavor-card.cheese:hover { border-color: #F59E0B; }
-        .flavor-card.bbq:hover { border-color: #EA580C; }
-        .flavor-card.jalapeno:hover { border-color: #16A34A; }
-
-        .flavor-img-wrap {
-            position: relative;
-            height: 240px;
-            overflow: hidden;
-        }
-
-        .flavor-img-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.4s ease;
-        }
-
-        .flavor-card:hover .flavor-img-wrap img {
-            transform: scale(1.06);
-        }
-
-        .flavor-content {
-            padding: 1.8rem;
-        }
-
-        .flavor-tag {
-            display: inline-block;
-            font-size: 0.78rem;
-            font-weight: 800;
-            padding: 0.35rem 0.9rem;
-            border-radius: 50px;
-            margin-bottom: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
-        }
-
-        .tag-cheese { background: #FEF3C7; color: #B45309; }
-        .tag-bbq { background: #FFEDD5; color: #C2410C; }
-        .tag-jalapeno { background: #DCFCE7; color: #15803D; }
-
-        .flavor-content h3 {
-            font-size: 1.6rem;
-            margin-bottom: 0.5rem;
-        }
-
-        /* Dips Section */
-        .dips-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 1.6rem;
-        }
-
-        .dip-card {
-            background: white;
-            border-radius: 22px;
-            padding: 1.2rem;
-            box-shadow: var(--shadow-soft);
-            border: 1px solid rgba(245, 158, 11, 0.15);
-            text-align: center;
-            transition: transform 0.25s;
-        }
-
-        .dip-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .dip-card img {
-            width: 100%;
-            height: 175px;
-            object-fit: cover;
-            border-radius: 16px;
-            margin-bottom: 1rem;
-        }
-
-        .dip-card h3 {
-            font-size: 1.25rem;
-            margin-bottom: 0.35rem;
-            color: var(--crunch-orange);
-        }
-
-        /* Interactive Combo Matcher */
-        .combo-box {
-            margin-top: 3rem;
-            background: linear-gradient(135deg, #FEF3C7, #FFEDD5);
-            border: 2px dashed var(--squash-gold);
-            border-radius: 22px;
-            padding: 2rem;
-            text-align: center;
-        }
-
-        .combo-controls {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-            margin: 1.2rem 0;
-        }
-
-        .combo-controls select {
-            padding: 0.7rem 1.2rem;
-            border-radius: 12px;
-            border: 2px solid var(--squash-gold);
-            font-family: inherit;
-            font-weight: 600;
-            background: white;
-            color: var(--dark-slate);
-            cursor: pointer;
-        }
-
-        .combo-result {
-            font-weight: 700;
-            color: var(--crunch-orange);
-            font-size: 1.1rem;
-            margin-top: 0.5rem;
-        }
-
-        /* Dark Metallic Product Showcase */
-        .product-section {
-            background: linear-gradient(135deg, #18181B 0%, #27272A 100%);
-            color: white;
-        }
-
-        .product-box {
-            display: grid;
-            grid-template-columns: 0.95fr 1.05fr;
-            gap: 3.5rem;
-            align-items: center;
-        }
-
-        .product-img-card {
-            background: linear-gradient(145deg, #3F3F46, #18181B);
-            padding: 1.5rem;
-            border-radius: 28px;
-            border: 1px solid rgba(255,255,255,0.12);
-            box-shadow: 0 25px 50px rgba(0,0,0,0.4);
-        }
-
-        .product-img-card img {
-            width: 100%;
-            border-radius: 20px;
-            display: block;
-        }
-
-        .product-details h2 {
-            font-size: 2.6rem;
-            color: white;
-            margin-bottom: 0.8rem;
-        }
-
-        .product-details p {
-            color: #D4D4D8;
-            font-size: 1.05rem;
-        }
-
-        .specs-list {
-            list-style: none;
-            margin-top: 1.8rem;
-            background: rgba(255, 255, 255, 0.06);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 1.6rem;
-            border-radius: 20px;
-        }
-
-        .specs-list li {
-            padding: 0.7rem 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            display: flex;
-            justify-content: space-between;
-            gap: 1rem;
-            font-size: 0.98rem;
-        }
-
-        .specs-list li:last-child {
-            border-bottom: none;
-        }
-
-        .specs-list strong {
-            color: #FDE68A;
-        }
-
-        .price-badge {
-            background: linear-gradient(135deg, var(--squash-gold), var(--crunch-orange));
-            color: white;
-            padding: 0.25rem 0.9rem;
-            border-radius: 50px;
-            font-weight: 800;
-            font-size: 1.15rem;
-        }
-
-        /* Why Choose & Occasions Banner */
-        .why-banner {
-            background: linear-gradient(135deg, var(--squash-amber) 0%, var(--crunch-orange) 60%, var(--crunch-red) 100%);
-            color: white;
-            border-radius: 30px;
-            padding: 4rem 2.5rem;
-            text-align: center;
-            box-shadow: 0 20px 45px rgba(234, 88, 12, 0.3);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .why-banner h2 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .occasions-pills {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 0.9rem;
-            margin-top: 2.2rem;
-        }
-
-        .pill {
-            background: rgba(255, 255, 255, 0.18);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            backdrop-filter: blur(6px);
-            padding: 0.65rem 1.4rem;
-            border-radius: 50px;
-            font-weight: 700;
-            font-size: 0.95rem;
-        }
-
-        /* Location Card */
-        .location-card {
-            background: white;
-            padding: 3rem 2rem;
-            border-radius: 26px;
-            box-shadow: var(--shadow-soft);
-            border: 2px solid #FEF3C7;
-            text-align: center;
-            max-width: 850px;
-            margin: 0 auto;
-        }
-
-        .address-highlight {
-            display: inline-block;
-            background: #FFFBEB;
-            border: 1px solid #FDE68A;
-            padding: 1rem 1.8rem;
-            border-radius: 16px;
-            font-size: 1.25rem;
-            font-weight: 800;
-            color: var(--crunch-orange);
-            margin: 1.2rem 0;
-        }
-
-        /* Footer */
-        footer {
-            background: linear-gradient(180deg, #18181B 0%, #09090B 100%);
-            color: #F4F4F5;
-            text-align: center;
-            padding: 4.5rem 5% 2rem 5%;
-        }
-
-        footer h2 {
-            background: linear-gradient(135deg, #FDE68A, var(--squash-gold));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-size: 2.5rem;
-            margin-bottom: 0.75rem;
-        }
-
-        .social-links {
-            margin: 2.2rem 0;
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .social-btn {
-            background: linear-gradient(135deg, var(--squash-gold), var(--crunch-orange));
-            color: white;
-            padding: 0.8rem 1.7rem;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 700;
-            transition: transform 0.2s, box-shadow 0.2s;
-            box-shadow: 0 6px 18px rgba(234, 88, 12, 0.3);
-        }
-
-        .social-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 24px rgba(234, 88, 12, 0.45);
-        }
-
-        .copyright {
-            margin-top: 3rem;
-            padding-top: 1.5rem;
-            border-top: 1px solid #27272A;
-            font-size: 0.9rem;
-            color: #A1A1AA;
-        }
-
-        /* Mobile Responsive */
-        @media (max-width: 850px) {
-            .menu-toggle { display: block; }
-            .nav-links {
-                display: none;
-                flex-direction: column;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                width: 100%;
-                background: #FFFDF7;
-                padding: 1.5rem;
-                box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-                border-bottom: 2px solid #FDE68A;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Squash Crunch | Crunch Different. A Little Squash, A Lot of Flavor!</title>
+  <meta name="description" content="Discover a new way to enjoy your favorite snack! Squash Crunch is a delicious squash-based baked triangular chip snack available in Cheese, Barbecue, and Spicy Jalapeño." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Fredoka (playful display) & Plus Jakarta Sans (clean body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            squash: {
+              50: '#FFFBEB',
+              100: '#FEF3C7',
+              200: '#FDE68A',
+              300: '#FCD34D',
+              400: '#FBBF24',
+              500: '#F59E0B',
+              600: '#D97706',
+              700: '#B45309',
+            },
+            crunch: {
+              orange: '#EA580C',
+              jalapeno: '#15803D',
+              espresso: '#292524',
+              cream: '#FFFBEB',
             }
-            .nav-links.active { display: flex; }
-            .hero, .about-grid, .mv-grid, .product-box {
-                grid-template-columns: 1fr;
+          },
+          animation: {
+            'float': 'float 4.5s ease-in-out infinite',
+            'float-delayed': 'float 5.2s ease-in-out 1.5s infinite',
+            'wiggle': 'wiggle 3s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+              '50%': { transform: 'translateY(-12px) rotate(3deg)' },
+            },
+            wiggle: {
+              '0%, 100%': { transform: 'rotate(-2deg)' },
+              '50%': { transform: 'rotate(2deg)' },
             }
-            .hero h1 { font-size: 2.5rem; }
-            .floating-price-tag { left: 12px; bottom: -14px; }
+          }
         }
-    </style>
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFBEB;
+      color: #292524;
+      overflow-x: hidden;
+    }
+
+    /* Subtle snack pattern background */
+    .bg-snack-dots {
+      background-image: radial-gradient(#F59E0B 1.15px, transparent 1.15px);
+      background-size: 26px 26px;
+    }
+
+    /* Metallic Silver Pouch Effect */
+    .metallic-pouch {
+      background: linear-gradient(
+        135deg,
+        #e2e8f0 0%,
+        #f8fafc 22%,
+        #cbd5e1 48%,
+        #f1f5f9 72%,
+        #94a3b8 100%
+      );
+      box-shadow:
+        0 25px 50px -12px rgba(41, 37, 36, 0.25),
+        inset 0 2px 4px rgba(255, 255, 255, 0.9),
+        inset 0 -4px 8px rgba(71, 85, 105, 0.35);
+    }
+
+    .ziplock-rib {
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(100, 116, 139, 0.35),
+        rgba(100, 116, 139, 0.35) 2px,
+        rgba(255, 255, 255, 0.7) 2px,
+        rgba(255, 255, 255, 0.7) 4px
+      );
+    }
+  </style>
 </head>
-<body class="bg-dots">
+<body class="font-sans antialiased selection:bg-squash-400 selection:text-crunch-espresso">
 
-    <!-- Navigation -->
-    <nav>
-        <a href="#" class="logo"><span class="logo-icon">🎃</span> SQUASH CRUNCH</a>
-        <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle Menu">☰</button>
-        <ul class="nav-links" id="navLinks">
-            <li><a href="#about" onclick="toggleMenu()">About</a></li>
-            <li><a href="#special" onclick="toggleMenu()">Why Us</a></li>
-            <li><a href="#flavors" onclick="toggleMenu()">Flavors</a></li>
-            <li><a href="#dips" onclick="toggleMenu()">Dips</a></li>
-            <li><a href="#product" onclick="toggleMenu()">Product</a></li>
-            <li><a href="#find-us" class="nav-cta" onclick="toggleMenu()">Order / Find Us</a></li>
-        </ul>
-    </nav>
-
-    <!-- Hero Section -->
-    <div class="hero-wrapper">
-        <header class="hero">
-            <div class="hero-text">
-                <span class="pill-badge">✨ Crunch Different. A Little Squash, A Lot of Flavor!</span>
-                <h1>Discover a New Way to Enjoy Your <span>Favorite Snack!</span></h1>
-                <p class="hero-tagline">Who says squash can't be crunchy?</p>
-                <p>Experience a unique snacking adventure with <strong>Squash Crunch</strong>, a delicious squash-based baked snack that brings together crispiness, exciting flavors, and enjoyable bites.</p>
-                <p>Made with squash and transformed into golden, triangular chips, Squash Crunch offers a creative twist on your usual snack favorites.</p>
-                <p><strong>Choose your flavor. Find your crunch. Enjoy every bite!</strong></p>
-                <div class="hero-actions">
-                    <a href="#flavors" class="btn-primary">Explore Our Flavors</a>
-                    <a href="#product" class="btn-secondary">View Pack Details</a>
-                </div>
-            </div>
-            <div class="hero-visual">
-                <!-- REPLACE WITH YOUR OWN PHOTO: images/hero-chips.jpg -->
-              <img src="https://github.com/balot-boop/SQUASH_CRUNCH/blob/6b66baa85726237e1d1a007c306861250e26ef5b/6bd40760-80b2-4207-975e-fc85677aaa92.jpg"
-
-                <div class="floating-price-tag">
-                    <span>Baked Perfection</span>
-                    <strong>₱65 / pack</strong>
-                </div>
-            </div>
-        </header>
+  <!-- Toast Notification (replaces alert()) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-crunch-espresso text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-squash-400/40 flex items-center gap-3 max-w-sm">
+      <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-squash-500 text-crunch-espresso font-bold">✓</span>
+      <p id="toast-message" class="text-sm font-medium">Copied to clipboard!</p>
     </div>
+  </div>
 
-    <!-- About Section -->
-    <section id="about" class="about-section">
-        <div class="container">
-            <div class="section-header">
-                <span class="pill-badge">About Squash Crunch</span>
-                <h2>More Than Just an Ordinary Snack!</h2>
-            </div>
+  <!-- =========================================================
+       1. STICKY NAVBAR
+  ========================================================= -->
+  <header class="sticky top-0 z-40 bg-squash-50/90 backdrop-blur-md border-b border-squash-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-18 py-3">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-2.5 group">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-squash-400 to-crunch-orange flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+            <!-- Custom Triangular Chip SVG -->
+            <svg class="w-7 h-7 text-white drop-shadow" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 4L32 29C32.6 30.1 31.8 31.5 30.5 31.5H5.5C4.2 31.5 3.4 30.1 4 29L18 4Z" fill="#FDE68A" stroke="#78350F" stroke-width="2.2" stroke-linejoin="round"/>
+              <circle cx="16" cy="18" r="1.4" fill="#B45309"/>
+              <circle cx="21" cy="23" r="1.6" fill="#B45309"/>
+              <circle cx="13" cy="25" r="1.3" fill="#B45309"/>
+              <circle cx="18.5" cy="12.5" r="1.1" fill="#15803D"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-display font-bold text-xl sm:text-2xl tracking-tight text-crunch-espresso block leading-none">
+              SQUASH <span class="text-crunch-orange">CRUNCH</span>
+            </span>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-squash-700">Baked Triangular Chips</span>
+          </div>
+        </a>
 
-            <div class="about-grid">
-                <div class="about-img">
-                    <!-- REPLACE WITH YOUR OWN PHOTO: images/about-squash.jpg -->
-                    <img src=""C:\Users\vince\Downloads\2ea8a0f5-7fde-4621-a043-40caef700495 (1).jpg"" alt="Fresh squash and baked chips">
-                </div>
-                <div class="about-text">
-                    <p><strong>Squash Crunch</strong> is a vegetable-based baked snack made primarily from squash, carefully prepared and shaped into thin triangular pieces before baking them to crispy perfection.</p>
-                    <p>Created to offer something different in the snack market, Squash Crunch combines the familiar goodness of squash with the fun and satisfying experience of eating crunchy chips.</p>
-                    <p>Whether you're enjoying a break, spending time with friends, or simply craving something flavorful, Squash Crunch is ready to make your snack time more exciting!</p>
-                </div>
-            </div>
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-bold text-crunch-espresso/85">
+          <a href="#about" class="hover:text-crunch-orange transition-colors">About</a>
+          <a href="#special" class="hover:text-crunch-orange transition-colors">Why Us</a>
+          <a href="#flavors" class="hover:text-crunch-orange transition-colors">Flavors</a>
+          <a href="#dips" class="hover:text-crunch-orange transition-colors">Dips</a>
+          <a href="#product" class="hover:text-crunch-orange transition-colors">Product & Price</a>
+          <a href="#find-us" class="hover:text-crunch-orange transition-colors">Find Us</a>
+        </nav>
 
-            <div class="mv-grid">
-                <div class="mv-card">
-                    <h3>🎯 Our Mission</h3>
-                    <p>To introduce an innovative and enjoyable snack that transforms squash into a delicious product while providing customers with exciting flavors and an alternative to conventional chips.</p>
-                </div>
-                <div class="mv-card vision">
-                    <h3>🌟 Our Vision</h3>
-                    <p>To become a recognized and trusted snack brand known for creativity, quality, and flavorful products that bring enjoyment to every customer.</p>
-                </div>
-            </div>
+        <!-- Desktop Order CTA & Mobile Menu Toggle -->
+        <div class="flex items-center gap-3">
+          <a href="#order-section" class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-squash-500 to-crunch-orange hover:from-squash-600 hover:to-orange-700 text-white font-bold text-sm px-5 py-2.5 rounded-full shadow-lg shadow-orange-500/25 transition-all hover:-translate-y-0.5">
+            <span>Order ₱65/Pack</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+            </svg>
+          </a>
+
+          <!-- Mobile Hamburger Button -->
+          <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-squash-100 text-crunch-espresso hover:bg-squash-200 transition-colors">
+            <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+            </svg>
+          </button>
         </div>
-    </section>
+      </div>
 
-    <!-- What Makes Us Special -->
-    <section id="special">
-        <div class="container">
-            <div class="section-header">
-                <span class="pill-badge">What Makes Squash Crunch Special?</span>
-                <h2>The Crunch That Makes a Difference!</h2>
-            </div>
-
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon-wrap">🎃</div>
-                    <h3>1. Squash-Based Goodness</h3>
-                    <p>Made primarily with squash, giving a familiar vegetable a fun and delicious twist.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon-wrap">🔥</div>
-                    <h3>2. Baked, Not Deep-Fried</h3>
-                    <p>Our chips are baked to achieve their crispy texture, offering a different way to enjoy a crunchy snack.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon-wrap">🌶️</div>
-                    <h3>3. Exciting Flavor Choices</h3>
-                    <p>Enjoy three delicious flavors that suit different taste preferences.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon-wrap">🤝</div>
-                    <h3>4. Perfect for Sharing</h3>
-                    <p>A convenient snack to enjoy during breaks, gatherings, movie nights, and bonding moments.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon-wrap">🥣</div>
-                    <h3>5. Delicious with Every Dip</h3>
-                    <p>Make every bite more exciting with our selection of dipping sauces.</p>
-                </div>
-            </div>
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden md:hidden pb-5 pt-2 border-t border-squash-200 space-y-2">
+        <a href="#about" class="mobile-link block px-4 py-2.5 rounded-xl font-bold text-crunch-espresso hover:bg-squash-100">About Squash Crunch</a>
+        <a href="#special" class="mobile-link block px-4 py-2.5 rounded-xl font-bold text-crunch-espresso hover:bg-squash-100">What Makes Us Special</a>
+        <a href="#flavors" class="mobile-link block px-4 py-2.5 rounded-xl font-bold text-crunch-espresso hover:bg-squash-100">Explore Our Flavors</a>
+        <a href="#dips" class="mobile-link block px-4 py-2.5 rounded-xl font-bold text-crunch-espresso hover:bg-squash-100">Dip Into Deliciousness</a>
+        <a href="#product" class="mobile-link block px-4 py-2.5 rounded-xl font-bold text-crunch-espresso hover:bg-squash-100">Our Product & ₱65 Price</a>
+        <a href="#find-us" class="mobile-link block px-4 py-2.5 rounded-xl font-bold text-crunch-espresso hover:bg-squash-100">Where To Find Us</a>
+        <div class="pt-2 px-2">
+          <a href="#order-section" class="mobile-link block w-full text-center bg-gradient-to-r from-squash-500 to-crunch-orange text-white font-bold py-3 rounded-xl shadow-md">
+            Let's Get Crunching — ₱65/Pack
+          </a>
         </div>
-    </section>
+      </div>
+    </div>
+  </header>
 
-    <!-- Flavors Section -->
-    <section id="flavors" class="flavors-section">
-        <div class="container">
-            <div class="section-header">
-                <span class="pill-badge">Explore Our Flavors</span>
-                <h2>Three Flavors. Endless Reasons to Crunch!</h2>
-                <p>Which flavor matches your cravings?</p>
-            </div>
+  <!-- =========================================================
+       2. HERO SECTION
+  ========================================================= -->
+  <section id="top" class="relative pt-10 pb-20 lg:pt-16 lg:pb-28 overflow-hidden">
+    <!-- Decorative Background Blobs -->
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-squash-300/40 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute top-1/2 -left-24 w-80 h-80 bg-orange-300/30 rounded-full blur-3xl pointer-events-none"></div>
 
-            <div class="flavors-grid">
-                <!-- Cheese -->
-                <div class="flavor-card cheese">
-                    <div class="flavor-img-wrap">
-                        <!-- REPLACE WITH YOUR OWN PHOTO: images/flavor-cheese.jpg -->
-                        <img src="images/https://github.com/balot-boop/SQUASH_CRUNCH/blob/6b66baa85726237e1d1a007c306861250e26ef5b/6bd40760-80b2-4207-975e-fc85677aaa92.jpg"
-" alt="Cheese Squash Crunch">
-                    </div>
-                    <div class="flavor-content">
-                        <span class="flavor-tag tag-cheese">Creamy, Savory & Delicious</span>
-                        <h3>CHEESE</h3>
-                        <p>Enjoy the familiar and satisfying taste of cheese in every crispy bite. Perfect for those who love a rich and savory flavor.</p>
-                    </div>
-                </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Content Column -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <!-- Tagline Pill -->
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-squash-200/80 border border-squash-400/50 text-squash-700 font-extrabold text-xs sm:text-sm tracking-wide uppercase shadow-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-crunch-jalapeno animate-ping"></span>
+            CRUNCH DIFFERENT. A LITTLE SQUASH, A LOT OF FLAVOR!
+          </div>
 
-                <!-- Barbecue -->
-                <div class="flavor-card bbq">
-                    <div class="flavor-img-wrap">
-                        <!-- REPLACE WITH YOUR OWN PHOTO: images/flavor-bbq.jpg -->
-                        <img src="images/flavor-bbq.jpg" alt="Barbecue Squash Crunch">
-                    </div>
-                    <div class="flavor-content">
-                        <span class="flavor-tag tag-bbq">Smoky & Flavorful</span>
-                        <h3>BARBECUE</h3>
-                        <p>Experience a delicious barbecue-inspired taste with a savory twist that makes every bite enjoyable.</p>
-                    </div>
-                </div>
+          <!-- Main Headline -->
+          <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-crunch-espresso leading-[1.1] tracking-tight">
+            Discover a New Way to Enjoy Your
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-squash-500 via-crunch-orange to-red-600">
+              Favorite Snack!
+            </span>
+          </h1>
 
-                <!-- Spicy Jalapeno -->
-                <div class="flavor-card jalapeno">
-                    <div class="flavor-img-wrap">
-                        <!-- REPLACE WITH YOUR OWN PHOTO: images/flavor-jalapeno.jpg -->
-                        <img src="images/flavor-jalapeno.jpg" alt="Spicy Jalapeño Squash Crunch">
-                    </div>
-                    <div class="flavor-content">
-                        <span class="flavor-tag tag-jalapeno">Bold with a Spicy Kick</span>
-                        <h3>SPICY JALAPEÑO</h3>
-                        <p>For those who love a little excitement, this flavor brings a spicy kick that makes snack time more adventurous.</p>
-                    </div>
-                </div>
-            </div>
+          <!-- Hero Copy -->
+          <p class="text-lg sm:text-xl font-bold text-crunch-orange">
+            Who says squash can't be crunchy?
+          </p>
+
+          <p class="text-base sm:text-lg text-crunch-espresso/85 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            Experience a unique snacking adventure with <strong>Squash Crunch</strong>, a delicious squash-based baked snack that brings together crispiness, exciting flavors, and enjoyable bites.
+          </p>
+
+          <p class="text-base sm:text-lg text-crunch-espresso/85 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            Made with squash and transformed into golden, triangular chips, Squash Crunch offers a creative twist on your usual snack favorites.
+          </p>
+
+          <p class="font-display font-semibold text-lg sm:text-xl text-crunch-jalapeno">
+            Choose your flavor. Find your crunch. Enjoy every bite!
+          </p>
+
+          <!-- Hero CTA Buttons -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#flavors" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-squash-500 to-crunch-orange hover:from-squash-600 hover:to-orange-700 text-white font-bold text-base px-8 py-4 rounded-2xl shadow-xl shadow-orange-500/25 transition-all hover:-translate-y-0.5">
+              <span>Explore Our Flavors</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
+              </svg>
+            </a>
+            <a href="#order-section" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-squash-100 text-crunch-espresso font-bold text-base px-8 py-4 rounded-2xl border-2 border-squash-300 shadow-md transition-all">
+              <span>Order Now • ₱65 / Pack</span>
+            </a>
+          </div>
+
+          <!-- Quick Highlights Strip -->
+          <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-6 text-xs sm:text-sm font-bold text-crunch-espresso/80">
+            <span class="flex items-center gap-1.5 bg-white/80 px-3.5 py-1.5 rounded-full border border-squash-200">
+              <span class="text-crunch-jalapeno">●</span> Squash-Based Goodness
+            </span>
+            <span class="flex items-center gap-1.5 bg-white/80 px-3.5 py-1.5 rounded-full border border-squash-200">
+              <span class="text-crunch-orange">●</span> Baked, Not Deep-Fried
+            </span>
+            <span class="flex items-center gap-1.5 bg-white/80 px-3.5 py-1.5 rounded-full border border-squash-200">
+              <span class="text-squash-500">●</span> 3 Bold Flavors + 4 Dips
+            </span>
+          </div>
         </div>
-    </section>
 
-    <!-- Dips Section -->
-    <section id="dips">
-        <div class="container">
-            <div class="section-header">
-                <span class="pill-badge">Dip Into Deliciousness</span>
-                <h2>Every Crunch Deserves a Perfect Dip!</h2>
-                <p>Make your Squash Crunch experience even better with our dipping options! Mix, match, and discover your favorite combination!</p>
-            </div>
+        <!-- Right Visual Illustration Column -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative mx-auto max-w-md">
+            <!-- Glowing Sunburst Circle -->
+            <div class="aspect-square rounded-[2.5rem] bg-gradient-to-br from-squash-300 via-squash-400 to-crunch-orange p-6 sm:p-8 shadow-2xl relative flex items-center justify-center overflow-hidden border-4 border-white">
+              <div class="absolute inset-0 bg-snack-dots opacity-25"></div>
 
-            <div class="dips-grid">
-                <div class="dip-card">
-                    <!-- REPLACE WITH YOUR OWN PHOTO: images/dip-garlic-mayo.jpg -->
-                    <img src="images/dip-garlic-mayo.jpg" alt="Garlic Mayo Dip">
-                    <h3>GARLIC MAYO</h3>
-                    <p>A creamy dip with a delicious garlic flavor.</p>
-                </div>
-                <div class="dip-card">
-                    <!-- REPLACE WITH YOUR OWN PHOTO: images/dip-cheese.jpg -->
-                    <img src="images/dip-cheese.jpg" alt="Cheese Dip">
-                    <h3>CHEESE DIP</h3>
-                    <p>A rich and savory companion for your crispy chips.</p>
-                </div>
-                <div class="dip-card">
-                    <!-- REPLACE WITH YOUR OWN PHOTO: images/dip-ketchup.jpg -->
-                    <img src="images/dip-ketchup.jpg" alt="Ketchup Dip">
-                    <h3>KETCHUP</h3>
-                    <p>A classic, sweet, and tangy favorite.</p>
-                </div>
-                <div class="dip-card">
-                    <!-- REPLACE WITH YOUR OWN PHOTO: images/dip-plain-mayo.jpg -->
-                    <img src="images/dip-plain-mayo.jpg" alt="Plain Mayonnaise Dip">
-                    <h3>PLAIN MAYONNAISE</h3>
-                    <p>Smooth and creamy, perfect for a simple dipping experience.</p>
-                </div>
-            </div>
+              <!-- Custom SVG Illustration: Bowl & Flying Golden Triangular Squash Chips -->
+              <svg class="w-full h-full relative z-10 drop-shadow-xl" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Floating Chip 1 (Top Left - Cheese) -->
+                <g class="animate-float">
+                  <path d="M98 62L152 135C155 139 152 145 147 145H66C61 145 58 139 61 135L98 62Z" fill="#FBBF24" stroke="#92400E" stroke-width="3.5" stroke-linejoin="round"/>
+                  <circle cx="96" cy="108" r="3" fill="#B45309"/>
+                  <circle cx="114" cy="126" r="2.5" fill="#B45309"/>
+                  <circle cx="84" cy="128" r="2.5" fill="#D97706"/>
+                </g>
 
-            <!-- Interactive Flavor + Dip Matcher -->
-            <div class="combo-box">
-                <h3>🥣 Try Our Crunch & Dip Combo Matcher!</h3>
-                <p>Pick a chip flavor and a dipping sauce to see your custom snack pairing:</p>
-                <div class="combo-controls">
-                    <select id="chipSelect" onchange="updateCombo()">
-                        <option value="Cheese">🧀 Cheese Chips</option>
-                        <option value="Barbecue">🔥 Barbecue Chips</option>
-                        <option value="Spicy Jalapeño">🌶️ Spicy Jalapeño Chips</option>
-                    </select>
-                    <select id="dipSelect" onchange="updateCombo()">
-                        <option value="Garlic Mayo">🧄 Garlic Mayo Dip</option>
-                        <option value="Cheese Dip">🧀 Cheese Dip</option>
-                        <option value="Ketchup">🍅 Ketchup</option>
-                        <option value="Plain Mayonnaise">🥄 Plain Mayonnaise</option>
-                    </select>
+                <!-- Floating Chip 2 (Top Right - Spicy Jalapeño) -->
+                <g class="animate-float-delayed">
+                  <path d="M295 54L344 128C347 132 344 138 339 138H256C251 138 248 132 251 128L295 54Z" fill="#F59E0B" stroke="#78350F" stroke-width="3.5" stroke-linejoin="round"/>
+                  <circle cx="292" cy="98" r="3" fill="#15803D"/>
+                  <circle cx="310" cy="116" r="2.8" fill="#15803D"/>
+                  <circle cx="280" cy="120" r="2.5" fill="#DC2626"/>
+                </g>
+
+                <!-- Center Hero Triangular Chip -->
+                <g class="animate-wiggle">
+                  <path d="M200 105L288 248C293 256 287 266 278 266H122C113 266 107 256 112 248L200 105Z" fill="url(#chipGrad)" stroke="#78350F" stroke-width="4.5" stroke-linejoin="round"/>
+                  <!-- Baked Crunch Texture Spots -->
+                  <circle cx="195" cy="175" r="4" fill="#B45309" opacity="0.65"/>
+                  <circle cx="225" cy="215" r="4.5" fill="#B45309" opacity="0.65"/>
+                  <circle cx="168" cy="222" r="4" fill="#B45309" opacity="0.65"/>
+                  <circle cx="202" cy="238" r="3.5" fill="#15803D" opacity="0.8"/>
+                  <circle cx="182" cy="198" r="2.8" fill="#EA580C" opacity="0.8"/>
+                  <!-- Highlight Ridge -->
+                  <path d="M196 128L136 238" stroke="#FEF3C7" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+                </g>
+
+                <!-- Ramekin Dipping Bowl (Bottom Center) -->
+                <g>
+                  <ellipse cx="200" cy="300" rx="74" ry="22" fill="#FFFBEB" stroke="#292524" stroke-width="3.5"/>
+                  <ellipse cx="200" cy="300" rx="60" ry="15" fill="#FDE68A"/>
+                  <path d="M126 300C126 334 156 354 200 354C244 354 274 334 274 300" fill="#FFFFFF" stroke="#292524" stroke-width="3.5"/>
+                  <text x="200" y="335" text-anchor="middle" fill="#292524" font-family="Fredoka, sans-serif" font-weight="700" font-size="14">DIP &amp; CRUNCH</text>
+                </g>
+
+                <defs>
+                  <linearGradient id="chipGrad" x1="120" y1="110" x2="280" y2="265" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FDE047"/>
+                    <stop offset="0.55" stop-color="#F59E0B"/>
+                    <stop offset="1" stop-color="#D97706"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <!-- Floating Price Badge -->
+              <div class="absolute top-4 right-4 bg-crunch-espresso text-white px-4 py-2.5 rounded-2xl shadow-xl border-2 border-squash-300 text-center transform rotate-3">
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-squash-300">Only</span>
+                <span class="font-display font-bold text-2xl text-white leading-none">₱65</span>
+                <span class="block text-[10px] font-semibold text-stone-300">per pack</span>
+              </div>
+
+              <!-- Bottom Left Tag -->
+              <div class="absolute bottom-4 left-4 bg-white/95 backdrop-blur px-3.5 py-2 rounded-xl shadow-md border border-squash-200 flex items-center gap-2">
+                <span class="text-lg">🎃</span>
+                <div class="text-left">
+                  <p class="text-xs font-extrabold text-crunch-espresso leading-tight">Made with Squash</p>
+                  <p class="text-[11px] font-semibold text-crunch-jalapeno">Baked Crispy Triangles</p>
                 </div>
-                <div class="combo-result" id="comboResult">
-                    ✨ Ultimate Savory Pairing: Cheese Chips + Garlic Mayo Dip!
-                </div>
+              </div>
             </div>
+          </div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- Product Info Section (Dark Metallic Theme matching Silver Pouch) -->
-    <section id="product" class="product-section">
-        <div class="container">
-            <div class="product-box">
-                <div class="product-img-card">
-                    <!-- REPLACE WITH YOUR OWN PHOTO: images/product-pouch.jpg -->
-                    <img src="images/product-pouch.jpg" alt="Squash Crunch Silver Stand-up Ziplock Pouch">
-                </div>
-                <div class="product-details">
-                    <span class="pill-badge">Our Product</span>
-                    <h2>Small Pack, Big Crunch!</h2>
-                    <p>Squash Crunch is packed in a convenient silver metallized stand-up pouch with a ziplock feature to help keep the product properly stored after opening.</p>
-                    
-                    <ul class="specs-list">
-                        <li><strong>Product Name:</strong> <span>Squash Crunch</span></li>
-                        <li><strong>Product Type:</strong> <span>Squash-Based Baked Snack</span></li>
-                        <li><strong>Shape:</strong> <span>Triangular Chips</span></li>
-                        <li><strong>Available Flavors:</strong> <span>Cheese, Barbecue, Spicy Jalapeño</span></li>
-                        <li><strong>Packaging:</strong> <span>Silver Metallized Stand-Up Ziplock Pouch</span></li>
-                        <li><strong>Dimensions:</strong> <span>13 cm × 21 cm × 4 cm</span></li>
-                        <li><strong>Retail Price:</strong> <span class="price-badge">₱65 per pack</span></li>
-                    </ul>
-                </div>
-            </div>
+  <!-- =========================================================
+       3. ABOUT SQUASH CRUNCH + MISSION & VISION
+  ========================================================= -->
+  <section id="about" class="py-20 bg-white border-y border-squash-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="max-w-3xl mx-auto text-center space-y-3 mb-14">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-squash-100 text-squash-700 font-extrabold text-xs tracking-widest uppercase">
+          ABOUT SQUASH CRUNCH
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-crunch-espresso">
+          More Than Just an Ordinary Snack!
+        </h2>
+      </div>
+
+      <!-- Story + Mission & Vision Grid -->
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
+        <!-- Story Card -->
+        <div class="lg:col-span-7 bg-squash-50 rounded-3xl p-7 sm:p-10 border border-squash-200 shadow-sm space-y-5">
+          <div class="inline-flex items-center gap-2 text-crunch-orange font-extrabold text-sm uppercase tracking-wider">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+            </svg>
+            Our Story
+          </div>
+
+          <p class="text-base sm:text-lg text-crunch-espresso/90 leading-relaxed">
+            <strong>Squash Crunch</strong> is a vegetable-based baked snack made primarily from squash, carefully prepared and shaped into thin triangular pieces before baking them to crispy perfection.
+          </p>
+
+          <p class="text-base sm:text-lg text-crunch-espresso/90 leading-relaxed">
+            Created to offer something different in the snack market, Squash Crunch combines the familiar goodness of squash with the fun and satisfying experience of eating crunchy chips.
+          </p>
+
+          <p class="text-base sm:text-lg text-crunch-espresso/90 leading-relaxed">
+            Whether you're enjoying a break, spending time with friends, or simply craving something flavorful, Squash Crunch is ready to make your snack time more exciting!
+          </p>
+
+          <div class="pt-3 flex flex-wrap gap-3">
+            <span class="px-4 py-2 rounded-xl bg-white border border-squash-200 text-xs sm:text-sm font-bold text-crunch-espresso">
+              🔺 Thin Triangular Pieces
+            </span>
+            <span class="px-4 py-2 rounded-xl bg-white border border-squash-200 text-xs sm:text-sm font-bold text-crunch-espresso">
+              🔥 Baked to Crispy Perfection
+            </span>
+            <span class="px-4 py-2 rounded-xl bg-white border border-squash-200 text-xs sm:text-sm font-bold text-crunch-espresso">
+              🌿 Vegetable-Based Goodness
+            </span>
+          </div>
         </div>
-    </section>
 
-    <!-- Why Choose & Occasions -->
-    <section>
-        <div class="container">
-            <div class="why-banner">
-                <h2>Why Choose Squash Crunch? A Different Kind of Crunch!</h2>
-                <p style="max-width: 760px; margin: 1rem auto; font-size: 1.12rem; opacity: 0.95;">
-                    Looking for something different from your usual chips? Squash Crunch brings a creative combination of squash, crispiness, and flavorful seasonings in one convenient snack. It's a product designed for people who enjoy discovering new flavors and trying something unique.
+        <!-- Mission & Vision Cards -->
+        <div class="lg:col-span-5 space-y-6">
+          <!-- Mission Card -->
+          <div class="bg-gradient-to-br from-squash-400 to-squash-500 text-crunch-espresso rounded-3xl p-7 sm:p-8 shadow-lg relative overflow-hidden">
+            <div class="w-12 h-12 rounded-2xl bg-white/90 flex items-center justify-center text-crunch-orange mb-4 shadow-sm">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0 1 12 21 8.25 8.25 0 0 1 6.038 7.047 8.287 8.287 0 0 0 9 9.601a8.983 8.983 0 0 1 3.361-6.867 8.21 8.21 0 0 0 3 2.48Z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-2xl mb-2 text-crunch-espresso">Our Mission</h3>
+            <p class="text-crunch-espresso/95 font-medium leading-relaxed">
+              To introduce an innovative and enjoyable snack that transforms squash into a delicious product while providing customers with exciting flavors and an alternative to conventional chips.
+            </p>
+          </div>
+
+          <!-- Vision Card -->
+          <div class="bg-crunch-espresso text-white rounded-3xl p-7 sm:p-8 shadow-lg relative overflow-hidden">
+            <div class="w-12 h-12 rounded-2xl bg-squash-500/20 border border-squash-400/40 flex items-center justify-center text-squash-400 mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-2xl mb-2 text-squash-300">Our Vision</h3>
+            <p class="text-stone-200 font-medium leading-relaxed">
+              To become a recognized and trusted snack brand known for creativity, quality, and flavorful products that bring enjoyment to every customer.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. WHAT MAKES SQUASH CRUNCH SPECIAL?
+  ========================================================= -->
+  <section id="special" class="py-20 bg-squash-50 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center space-y-3 mb-14">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-orange-100 text-crunch-orange font-extrabold text-xs tracking-widest uppercase">
+          WHAT MAKES SQUASH CRUNCH SPECIAL?
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-crunch-espresso">
+          The Crunch That Makes a Difference!
+        </h2>
+      </div>
+
+      <!-- 5 Feature Cards Grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Feature 1 -->
+        <div class="bg-white rounded-3xl p-7 border border-squash-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
+          <div class="flex items-center justify-between mb-5">
+            <div class="w-14 h-14 rounded-2xl bg-squash-100 text-squash-600 flex items-center justify-center text-2xl font-bold">
+              🎃
+            </div>
+            <span class="font-display font-bold text-3xl text-squash-200">01</span>
+          </div>
+          <h3 class="font-display font-bold text-xl text-crunch-espresso mb-2">Squash-Based Goodness</h3>
+          <p class="text-crunch-espresso/80 leading-relaxed">
+            Made primarily with squash, giving a familiar vegetable a fun and delicious twist.
+          </p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="bg-white rounded-3xl p-7 border border-squash-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
+          <div class="flex items-center justify-between mb-5">
+            <div class="w-14 h-14 rounded-2xl bg-orange-100 text-crunch-orange flex items-center justify-center text-2xl font-bold">
+              🔥
+            </div>
+            <span class="font-display font-bold text-3xl text-squash-200">02</span>
+          </div>
+          <h3 class="font-display font-bold text-xl text-crunch-espresso mb-2">Baked, Not Deep-Fried</h3>
+          <p class="text-crunch-espresso/80 leading-relaxed">
+            Our chips are baked to achieve their crispy texture, offering a different way to enjoy a crunchy snack.
+          </p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="bg-white rounded-3xl p-7 border border-squash-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
+          <div class="flex items-center justify-between mb-5">
+            <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl font-bold">
+              ✨
+            </div>
+            <span class="font-display font-bold text-3xl text-squash-200">03</span>
+          </div>
+          <h3 class="font-display font-bold text-xl text-crunch-espresso mb-2">Exciting Flavor Choices</h3>
+          <p class="text-crunch-espresso/80 leading-relaxed">
+            Enjoy three delicious flavors that suit different taste preferences.
+          </p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="bg-white rounded-3xl p-7 border border-squash-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all sm:col-span-1 lg:col-span-1">
+          <div class="flex items-center justify-between mb-5">
+            <div class="w-14 h-14 rounded-2xl bg-green-100 text-crunch-jalapeno flex items-center justify-center text-2xl font-bold">
+              🍿
+            </div>
+            <span class="font-display font-bold text-3xl text-squash-200">04</span>
+          </div>
+          <h3 class="font-display font-bold text-xl text-crunch-espresso mb-2">Perfect for Sharing</h3>
+          <p class="text-crunch-espresso/80 leading-relaxed">
+            A convenient snack to enjoy during breaks, gatherings, movie nights, and bonding moments.
+          </p>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="bg-gradient-to-br from-squash-400 to-crunch-orange text-white rounded-3xl p-7 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all sm:col-span-2 lg:col-span-2 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur text-white flex items-center justify-center text-2xl font-bold">
+                🥣
+              </div>
+              <span class="font-display font-bold text-3xl text-white/40">05</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl mb-2">Delicious with Every Dip</h3>
+            <p class="text-white/95 text-base sm:text-lg leading-relaxed max-w-xl">
+              Make every bite more exciting with our selection of dipping sauces. Mix, match, and discover your ultimate crunch combo!
+            </p>
+          </div>
+          <div class="pt-5">
+            <a href="#dips" class="inline-flex items-center gap-2 text-sm font-extrabold bg-white text-crunch-espresso px-4 py-2 rounded-xl hover:bg-squash-100 transition-colors">
+              <span>Explore Dipping Sauces</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. EXPLORE OUR FLAVORS
+  ========================================================= -->
+  <section id="flavors" class="py-20 bg-white border-t border-squash-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center space-y-3 mb-14">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-squash-100 text-squash-700 font-extrabold text-xs tracking-widest uppercase">
+          EXPLORE OUR FLAVORS
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-crunch-espresso">
+          Three Flavors. Endless Reasons to Crunch!
+        </h2>
+      </div>
+
+      <!-- 3 Flavor Cards -->
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Flavor 1: CHEESE -->
+        <div class="group rounded-[2rem] bg-gradient-to-b from-amber-50 to-amber-100/70 border-2 border-amber-300 p-8 shadow-md hover:shadow-2xl transition-all duration-300 flex flex-col justify-between relative overflow-hidden">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="px-3.5 py-1 rounded-full bg-amber-400 text-crunch-espresso font-extrabold text-xs uppercase tracking-wider">
+                Classic Favorite
+              </span>
+              <span class="text-3xl">🧀</span>
+            </div>
+
+            <!-- Triangular Chip SVG Accent -->
+            <div class="w-24 h-24 mx-auto my-4 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md">
+                <path d="M50 10L90 82C92 86 89 90 85 90H15C11 90 8 86 10 82L50 10Z" fill="#FBBF24" stroke="#B45309" stroke-width="4" stroke-linejoin="round"/>
+                <circle cx="48" cy="52" r="4" fill="#D97706"/>
+                <circle cx="62" cy="70" r="3.5" fill="#D97706"/>
+                <circle cx="36" cy="72" r="3" fill="#B45309"/>
+              </svg>
+            </div>
+
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-crunch-espresso text-center mt-2">
+              CHEESE
+            </h3>
+            <p class="text-center font-bold text-amber-700 text-sm mb-4">
+              Creamy, Savory, and Delicious
+            </p>
+            <p class="text-crunch-espresso/85 text-center leading-relaxed">
+              Enjoy the familiar and satisfying taste of cheese in every crispy bite. Perfect for those who love a rich and savory flavor.
+            </p>
+          </div>
+
+          <div class="pt-6 mt-6 border-t border-amber-300/60 text-center">
+            <button onclick="selectComboFlavor('Cheese')" class="w-full py-3 px-4 rounded-xl bg-amber-400 hover:bg-amber-500 text-crunch-espresso font-bold text-sm transition-colors shadow-sm">
+              Pair Cheese with a Dip ↓
+            </button>
+          </div>
+        </div>
+
+        <!-- Flavor 2: BARBECUE -->
+        <div class="group rounded-[2rem] bg-gradient-to-b from-orange-50 to-orange-100/80 border-2 border-orange-400 p-8 shadow-md hover:shadow-2xl transition-all duration-300 flex flex-col justify-between relative overflow-hidden">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="px-3.5 py-1 rounded-full bg-crunch-orange text-white font-extrabold text-xs uppercase tracking-wider">
+                Smoky & Rich
+              </span>
+              <span class="text-3xl">🔥</span>
+            </div>
+
+            <!-- Triangular Chip SVG Accent -->
+            <div class="w-24 h-24 mx-auto my-4 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md">
+                <path d="M50 10L90 82C92 86 89 90 85 90H15C11 90 8 86 10 82L50 10Z" fill="#EA580C" stroke="#7C2D12" stroke-width="4" stroke-linejoin="round"/>
+                <circle cx="48" cy="52" r="4" fill="#9A3412"/>
+                <circle cx="62" cy="70" r="3.5" fill="#FDBA74"/>
+                <circle cx="36" cy="72" r="3" fill="#7C2D12"/>
+              </svg>
+            </div>
+
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-crunch-espresso text-center mt-2">
+              BARBECUE
+            </h3>
+            <p class="text-center font-bold text-crunch-orange text-sm mb-4">
+              Smoky and Flavorful
+            </p>
+            <p class="text-crunch-espresso/85 text-center leading-relaxed">
+              Experience a delicious barbecue-inspired taste with a savory twist that makes every bite enjoyable.
+            </p>
+          </div>
+
+          <div class="pt-6 mt-6 border-t border-orange-300/60 text-center">
+            <button onclick="selectComboFlavor('Barbecue')" class="w-full py-3 px-4 rounded-xl bg-crunch-orange hover:bg-orange-700 text-white font-bold text-sm transition-colors shadow-sm">
+              Pair Barbecue with a Dip ↓
+            </button>
+          </div>
+        </div>
+
+        <!-- Flavor 3: SPICY JALAPEÑO -->
+        <div class="group rounded-[2rem] bg-gradient-to-b from-green-50 to-emerald-100/70 border-2 border-green-500 p-8 shadow-md hover:shadow-2xl transition-all duration-300 flex flex-col justify-between relative overflow-hidden">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="px-3.5 py-1 rounded-full bg-crunch-jalapeno text-white font-extrabold text-xs uppercase tracking-wider">
+                Spicy Kick
+              </span>
+              <span class="text-3xl">🌶️</span>
+            </div>
+
+            <!-- Triangular Chip SVG Accent -->
+            <div class="w-24 h-24 mx-auto my-4 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md">
+                <path d="M50 10L90 82C92 86 89 90 85 90H15C11 90 8 86 10 82L50 10Z" fill="#F59E0B" stroke="#14532D" stroke-width="4" stroke-linejoin="round"/>
+                <circle cx="48" cy="52" r="4.5" fill="#15803D"/>
+                <circle cx="62" cy="70" r="4" fill="#15803D"/>
+                <circle cx="36" cy="72" r="3.5" fill="#DC2626"/>
+              </svg>
+            </div>
+
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-crunch-espresso text-center mt-2">
+              SPICY JALAPEÑO
+            </h3>
+            <p class="text-center font-bold text-crunch-jalapeno text-sm mb-4">
+              Bold with a Spicy Kick
+            </p>
+            <p class="text-crunch-espresso/85 text-center leading-relaxed">
+              For those who love a little excitement, this flavor brings a spicy kick that makes snack time more adventurous.
+            </p>
+          </div>
+
+          <div class="pt-6 mt-6 border-t border-green-300/60 text-center">
+            <button onclick="selectComboFlavor('Spicy Jalapeño')" class="w-full py-3 px-4 rounded-xl bg-crunch-jalapeno hover:bg-green-800 text-white font-bold text-sm transition-colors shadow-sm">
+              Pair Spicy Jalapeño with a Dip ↓
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cravings Callout -->
+      <div class="mt-12 text-center">
+        <p class="inline-flex items-center gap-2 font-display font-bold text-xl sm:text-2xl text-crunch-espresso bg-squash-100 px-6 py-3 rounded-2xl border border-squash-300">
+          <span>🤔</span>
+          <span>Which flavor matches your cravings?</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. DIP INTO DELICIOUSNESS + INTERACTIVE MIX & MATCH
+  ========================================================= -->
+  <section id="dips" class="py-20 bg-gradient-to-b from-squash-100/70 to-squash-50 border-t border-squash-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center space-y-3 mb-14">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-white text-crunch-orange font-extrabold text-xs tracking-widest uppercase border border-squash-200">
+          DIP INTO DELICIOUSNESS
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-crunch-espresso">
+          Every Crunch Deserves a Perfect Dip!
+        </h2>
+        <p class="text-base sm:text-lg text-crunch-espresso/85">
+          Make your Squash Crunch experience even better with our dipping options!
+        </p>
+      </div>
+
+      <!-- 4 Dip Cards -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
+        <!-- Dip 1: GARLIC MAYO -->
+        <div class="bg-white rounded-3xl p-6 border border-squash-200 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-yellow-100 flex items-center justify-center text-2xl mb-4">🧄</div>
+            <h3 class="font-display font-bold text-xl text-crunch-espresso mb-1.5">GARLIC MAYO</h3>
+            <p class="text-sm text-crunch-espresso/80 leading-relaxed">
+              A creamy dip with a delicious garlic flavor.
+            </p>
+          </div>
+          <button onclick="selectComboDip('Garlic Mayo')" class="mt-5 w-full py-2 px-3 rounded-xl bg-squash-100 hover:bg-squash-200 text-crunch-espresso font-bold text-xs transition-colors">
+            Select Garlic Mayo
+          </button>
+        </div>
+
+        <!-- Dip 2: CHEESE DIP -->
+        <div class="bg-white rounded-3xl p-6 border border-squash-200 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 flex items-center justify-center text-2xl mb-4">🫕</div>
+            <h3 class="font-display font-bold text-xl text-crunch-espresso mb-1.5">CHEESE DIP</h3>
+            <p class="text-sm text-crunch-espresso/80 leading-relaxed">
+              A rich and savory companion for your crispy chips.
+            </p>
+          </div>
+          <button onclick="selectComboDip('Cheese Dip')" class="mt-5 w-full py-2 px-3 rounded-xl bg-squash-100 hover:bg-squash-200 text-crunch-espresso font-bold text-xs transition-colors">
+            Select Cheese Dip
+          </button>
+        </div>
+
+        <!-- Dip 3: KETCHUP -->
+        <div class="bg-white rounded-3xl p-6 border border-squash-200 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-red-100 flex items-center justify-center text-2xl mb-4">🍅</div>
+            <h3 class="font-display font-bold text-xl text-crunch-espresso mb-1.5">KETCHUP</h3>
+            <p class="text-sm text-crunch-espresso/80 leading-relaxed">
+              A classic, sweet, and tangy favorite.
+            </p>
+          </div>
+          <button onclick="selectComboDip('Ketchup')" class="mt-5 w-full py-2 px-3 rounded-xl bg-squash-100 hover:bg-squash-200 text-crunch-espresso font-bold text-xs transition-colors">
+            Select Ketchup
+          </button>
+        </div>
+
+        <!-- Dip 4: PLAIN MAYONNAISE -->
+        <div class="bg-white rounded-3xl p-6 border border-squash-200 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-stone-100 flex items-center justify-center text-2xl mb-4">🥄</div>
+            <h3 class="font-display font-bold text-xl text-crunch-espresso mb-1.5">PLAIN MAYONNAISE</h3>
+            <p class="text-sm text-crunch-espresso/80 leading-relaxed">
+              Smooth and creamy, perfect for a simple dipping experience.
+            </p>
+          </div>
+          <button onclick="selectComboDip('Plain Mayonnaise')" class="mt-5 w-full py-2 px-3 rounded-xl bg-squash-100 hover:bg-squash-200 text-crunch-espresso font-bold text-xs transition-colors">
+            Select Plain Mayo
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Mix & Match Combo Builder -->
+      <div id="combo-builder" class="bg-crunch-espresso text-white rounded-[2rem] p-6 sm:p-10 shadow-2xl border border-squash-500/30">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-widest text-squash-400">Interactive Flavor Lab</span>
+              <h3 class="font-display font-bold text-2xl sm:text-3xl text-white mt-1">
+                Mix, Match, and Discover Your Favorite Combination!
+              </h3>
+            </div>
+
+            <!-- Step 1: Pick Chip Flavor -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-stone-300 mb-2.5">
+                1. Choose Your Squash Crunch Flavor:
+              </label>
+              <div class="flex flex-wrap gap-2.5" id="combo-flavor-buttons">
+                <button type="button" data-flavor="Cheese" class="combo-flavor-btn px-4 py-2.5 rounded-xl font-bold text-sm transition-all bg-squash-500 text-crunch-espresso ring-2 ring-white">
+                  🧀 Cheese
+                </button>
+                <button type="button" data-flavor="Barbecue" class="combo-flavor-btn px-4 py-2.5 rounded-xl font-bold text-sm transition-all bg-stone-800 text-stone-200 hover:bg-stone-700">
+                  🔥 Barbecue
+                </button>
+                <button type="button" data-flavor="Spicy Jalapeño" class="combo-flavor-btn px-4 py-2.5 rounded-xl font-bold text-sm transition-all bg-stone-800 text-stone-200 hover:bg-stone-700">
+                  🌶️ Spicy Jalapeño
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2: Pick Dip -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-stone-300 mb-2.5">
+                2. Choose Your Dipping Sauce:
+              </label>
+              <div class="flex flex-wrap gap-2.5" id="combo-dip-buttons">
+                <button type="button" data-dip="Garlic Mayo" class="combo-dip-btn px-4 py-2.5 rounded-xl font-bold text-sm transition-all bg-squash-500 text-crunch-espresso ring-2 ring-white">
+                  🧄 Garlic Mayo
+                </button>
+                <button type="button" data-dip="Cheese Dip" class="combo-dip-btn px-4 py-2.5 rounded-xl font-bold text-sm transition-all bg-stone-800 text-stone-200 hover:bg-stone-700">
+                  🫕 Cheese Dip
+                </button>
+                <button type="button" data-dip="Ketchup" class="combo-dip-btn px-4 py-2.5 rounded-xl font-bold text-sm transition-all bg-stone-800 text-stone-200 hover:bg-stone-700">
+                  🍅 Ketchup
+                </button>
+                <button type="button" data-dip="Plain Mayonnaise" class="combo-dip-btn px-4 py-2.5 rounded-xl font-bold text-sm transition-all bg-stone-800 text-stone-200 hover:bg-stone-700">
+                  🥄 Plain Mayonnaise
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Result Card -->
+          <div class="lg:col-span-5 bg-stone-900/90 border border-squash-400/40 rounded-3xl p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-squash-300">Your Custom Pairing</span>
+              <span class="px-3 py-1 rounded-full bg-squash-500/20 text-squash-300 font-bold text-xs">₱65 / pack</span>
+            </div>
+
+            <h4 id="combo-title" class="font-display font-bold text-xl sm:text-2xl text-white">
+              Cheese Chips + Garlic Mayo
+            </h4>
+
+            <p id="combo-desc" class="text-sm text-stone-300 leading-relaxed">
+              Savory golden cheddar meets zesty, creamy garlic richness — an instant crowd-pleaser for movie nights and study breaks!
+            </p>
+
+            <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
+              <button type="button" onclick="applyComboToOrder()" class="flex-1 bg-gradient-to-r from-squash-500 to-crunch-orange hover:from-squash-600 hover:to-orange-700 text-white font-bold text-sm py-3 px-4 rounded-xl transition-all text-center">
+                Order This Combo →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. OUR PRODUCT & WHY CHOOSE SQUASH CRUNCH
+  ========================================================= -->
+  <section id="product" class="py-20 bg-white border-t border-squash-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center space-y-3 mb-14">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-squash-100 text-squash-700 font-extrabold text-xs tracking-widest uppercase">
+          OUR PRODUCT
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-crunch-espresso">
+          Small Pack, Big Crunch!
+        </h2>
+        <p class="text-base sm:text-lg text-crunch-espresso/85">
+          Squash Crunch is packed in a convenient silver metallized stand-up pouch with a ziplock feature to help keep the product properly stored after opening.
+        </p>
+      </div>
+
+      <!-- Pouch Mockup & Product Specs Grid -->
+      <div class="grid lg:grid-cols-12 gap-12 items-center mb-20">
+        <!-- Left: Silver Metallized Stand-Up Ziplock Pouch Visual -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="relative w-64 sm:w-72 h-96 rounded-t-2xl rounded-b-3xl metallic-pouch p-4 flex flex-col justify-between border border-slate-400/70">
+            <!-- Top Tear Notch & Ziplock Seal -->
+            <div>
+              <div class="flex justify-between items-center text-[9px] font-extrabold text-slate-500 uppercase tracking-widest px-1 mb-1.5">
+                <span>✂ Tear Here</span>
+                <span>Resealable</span>
+              </div>
+              <div class="h-3 w-full ziplock-rib rounded-sm border-y border-slate-400/60"></div>
+            </div>
+
+            <!-- Pouch Front Label -->
+            <div class="my-auto bg-gradient-to-br from-squash-400 via-squash-500 to-crunch-orange rounded-2xl p-5 text-center shadow-lg border-2 border-white/80">
+              <span class="inline-block bg-crunch-espresso text-squash-300 text-[9px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded-full mb-2">
+                Baked • Not Deep-Fried
+              </span>
+              <h3 class="font-display font-bold text-2xl text-white drop-shadow leading-tight">
+                SQUASH<br/>CRUNCH
+              </h3>
+              <p class="text-[11px] font-bold text-squash-50 mt-1">
+                Crunch Different. A Little Squash, A Lot of Flavor!
+              </p>
+
+              <!-- Mini Triangular Chip Icon -->
+              <div class="my-3 flex justify-center">
+                <svg class="w-14 h-14 drop-shadow" viewBox="0 0 60 60" fill="none">
+                  <path d="M30 6L54 49C55 51 53.5 53 51 53H9C6.5 53 5 51 6 49L30 6Z" fill="#FEF08A" stroke="#78350F" stroke-width="2.5" stroke-linejoin="round"/>
+                  <circle cx="28" cy="31" r="2" fill="#B45309"/>
+                  <circle cx="36" cy="41" r="2" fill="#B45309"/>
+                  <circle cx="23" cy="42" r="1.8" fill="#15803D"/>
+                </svg>
+              </div>
+
+              <div class="flex justify-center gap-1 text-[9px] font-extrabold text-crunch-espresso">
+                <span class="bg-amber-200 px-2 py-0.5 rounded-full">Cheese</span>
+                <span class="bg-orange-200 px-2 py-0.5 rounded-full">BBQ</span>
+                <span class="bg-green-200 px-2 py-0.5 rounded-full">Jalapeño</span>
+              </div>
+            </div>
+
+            <!-- Bottom Pouch Gusset & Dimensions Callout -->
+            <div class="text-center pt-1">
+              <span class="inline-block bg-slate-800/85 text-white text-[11px] font-bold px-3 py-1 rounded-full">
+                13 cm × 21 cm × 4 cm • ₱65
+              </span>
+            </div>
+          </div>
+          <p class="text-xs font-bold text-crunch-espresso/60 mt-3 text-center">
+            Silver Metallized Stand-Up Ziplock Pouch
+          </p>
+        </div>
+
+        <!-- Right: Product Specifications Table -->
+        <div class="lg:col-span-7">
+          <div class="bg-squash-50 rounded-3xl border border-squash-200 overflow-hidden shadow-sm">
+            <div class="bg-crunch-espresso px-6 py-4 flex items-center justify-between">
+              <h3 class="font-display font-bold text-lg sm:text-xl text-white">Product Details & Specifications</h3>
+              <span class="bg-squash-500 text-crunch-espresso font-extrabold text-sm px-3.5 py-1 rounded-full">
+                ₱65 / pack
+              </span>
+            </div>
+
+            <dl class="divide-y divide-squash-200/80 text-sm sm:text-base">
+              <div class="px-6 py-4 grid sm:grid-cols-3 gap-1">
+                <dt class="font-bold text-crunch-espresso/70">Product Name</dt>
+                <dd class="sm:col-span-2 font-extrabold text-crunch-espresso">Squash Crunch</dd>
+              </div>
+              <div class="px-6 py-4 grid sm:grid-cols-3 gap-1 bg-white/60">
+                <dt class="font-bold text-crunch-espresso/70">Product Type</dt>
+                <dd class="sm:col-span-2 font-semibold text-crunch-espresso">Squash-Based Baked Snack</dd>
+              </div>
+              <div class="px-6 py-4 grid sm:grid-cols-3 gap-1">
+                <dt class="font-bold text-crunch-espresso/70">Shape</dt>
+                <dd class="sm:col-span-2 font-semibold text-crunch-espresso">Triangular Chips</dd>
+              </div>
+              <div class="px-6 py-4 grid sm:grid-cols-3 gap-1 bg-white/60">
+                <dt class="font-bold text-crunch-espresso/70">Available Flavors</dt>
+                <dd class="sm:col-span-2 font-semibold text-crunch-espresso">Cheese, Barbecue, and Spicy Jalapeño</dd>
+              </div>
+              <div class="px-6 py-4 grid sm:grid-cols-3 gap-1">
+                <dt class="font-bold text-crunch-espresso/70">Packaging</dt>
+                <dd class="sm:col-span-2 font-semibold text-crunch-espresso">Silver Metallized Stand-Up Ziplock Pouch</dd>
+              </div>
+              <div class="px-6 py-4 grid sm:grid-cols-3 gap-1 bg-white/60">
+                <dt class="font-bold text-crunch-espresso/70">Packaging Dimensions</dt>
+                <dd class="sm:col-span-2 font-semibold text-crunch-espresso">13 cm × 21 cm × 4 cm</dd>
+              </div>
+              <div class="px-6 py-4 grid sm:grid-cols-3 gap-1 bg-squash-100/80">
+                <dt class="font-bold text-crunch-espresso">Retail Price</dt>
+                <dd class="sm:col-span-2 font-display font-bold text-xl text-crunch-orange">₱65 per pack</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+
+      <!-- WHY CHOOSE SQUASH CRUNCH + PERFECT FOR EVERY OCCASION -->
+      <div class="rounded-[2.25rem] bg-gradient-to-r from-squash-400 via-squash-500 to-crunch-orange p-8 sm:p-12 text-white shadow-xl relative overflow-hidden">
+        <div class="absolute inset-0 bg-snack-dots opacity-15 pointer-events-none"></div>
+        <div class="relative z-10 grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-crunch-espresso/85 text-squash-300 font-extrabold text-xs tracking-widest uppercase">
+              WHY CHOOSE SQUASH CRUNCH?
+            </span>
+            <h3 class="font-display font-bold text-3xl sm:text-4xl text-white">
+              A Different Kind of Crunch!
+            </h3>
+            <p class="text-white/95 text-base sm:text-lg leading-relaxed">
+              Looking for something different from your usual chips? Squash Crunch brings a creative combination of squash, crispiness, and flavorful seasonings in one convenient snack.
+            </p>
+            <p class="text-white/95 text-base sm:text-lg leading-relaxed">
+              It's a product designed for people who enjoy discovering new flavors and trying something unique.
+            </p>
+            <p class="font-display font-bold text-xl sm:text-2xl text-crunch-espresso bg-white/95 inline-block px-5 py-2.5 rounded-2xl shadow-sm">
+              Not your ordinary chips. It's Squash Crunch!
+            </p>
+          </div>
+
+          <div class="lg:col-span-5 bg-white/95 text-crunch-espresso rounded-3xl p-6 sm:p-7 shadow-lg">
+            <h4 class="font-display font-bold text-xl text-crunch-espresso mb-4 flex items-center gap-2">
+              <span>🎉</span>
+              <span>PERFECT FOR EVERY OCCASION</span>
+            </h4>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="px-4 py-2 rounded-xl bg-squash-100 font-bold text-sm text-crunch-espresso">📚 Study & School Breaks</span>
+              <span class="px-4 py-2 rounded-xl bg-orange-100 font-bold text-sm text-crunch-espresso">💼 Office & Work Snacks</span>
+              <span class="px-4 py-2 rounded-xl bg-amber-100 font-bold text-sm text-crunch-espresso">🎬 Movie Nights</span>
+              <span class="px-4 py-2 rounded-xl bg-green-100 font-bold text-sm text-crunch-espresso">👯 Barkada Hangouts</span>
+              <span class="px-4 py-2 rounded-xl bg-yellow-100 font-bold text-sm text-crunch-espresso">🏡 Family Bonding</span>
+              <span class="px-4 py-2 rounded-xl bg-stone-100 font-bold text-sm text-crunch-espresso">🚗 On-the-Go Cravings</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       8. WHERE TO FIND US & LET'S GET CRUNCHING (ORDER / CONTACT)
+  ========================================================= -->
+  <section id="find-us" class="py-20 bg-squash-50 border-t border-squash-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-stretch">
+        <!-- Left: Where To Find Us -->
+        <div class="lg:col-span-6 bg-white rounded-[2rem] p-8 sm:p-10 border border-squash-200 shadow-sm flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-green-100 text-crunch-jalapeno font-extrabold text-xs tracking-widest uppercase">
+              WHERE TO FIND US
+            </span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-crunch-espresso">
+              Bringing the Crunch Closer to You!
+            </h2>
+            <p class="text-crunch-espresso/80 font-medium">
+              Squash Crunch is based in:
+            </p>
+
+            <!-- Address Highlight Box -->
+            <div class="p-5 rounded-2xl bg-squash-50 border-2 border-squash-300 flex items-start gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-crunch-orange text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                </svg>
+              </div>
+              <div>
+                <p class="font-display font-bold text-lg sm:text-xl text-crunch-espresso leading-snug">
+                  52 Sunflower Street, Barangay Western Bicutan, Taguig City, Philippines.
                 </p>
-                <p style="font-weight: 800; font-size: 1.35rem; margin-top: 1.2rem;">Not your ordinary chips. It's Squash Crunch!</p>
-                
-                <div class="occasions-pills">
-                    <span class="pill">📚 Study & Work Breaks</span>
-                    <span class="pill">🎬 Movie Nights</span>
-                    <span class="pill">🎉 Friend Gatherings</span>
-                    <span class="pill">👨‍👩‍👧‍👦 Family Bonding</span>
-                    <span class="pill">🎒 On-the-Go Snacking</span>
-                </div>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=52+Sunflower+Street+Barangay+Western+Bicutan+Taguig+City+Philippines"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-sm font-bold text-crunch-orange hover:underline mt-2"
+                >
+                  <span>Open Location in Google Maps</span>
+                  <span>↗</span>
+                </a>
+              </div>
             </div>
+
+            <p class="text-crunch-espresso/85 leading-relaxed pt-2">
+              We aim to make our product accessible to <strong>students, young professionals, working individuals, families, and local residents</strong> who enjoy discovering new snack options.
+            </p>
+          </div>
+
+          <div class="pt-4 border-t border-squash-100 flex flex-wrap gap-2 text-xs font-bold text-crunch-espresso/75">
+            <span class="px-3 py-1.5 rounded-lg bg-squash-50">🎓 Students</span>
+            <span class="px-3 py-1.5 rounded-lg bg-squash-50">👩‍💻 Young Professionals</span>
+            <span class="px-3 py-1.5 rounded-lg bg-squash-50">👨‍👩‍👧‍👦 Families</span>
+            <span class="px-3 py-1.5 rounded-lg bg-squash-50">🏘️ Western Bicutan & Taguig</span>
+          </div>
         </div>
-    </section>
 
-    <!-- Where to Find Us -->
-    <section id="find-us">
-        <div class="container">
-            <div class="location-card">
-                <span class="pill-badge">Where To Find Us</span>
-                <h2>Bringing the Crunch Closer to You!</h2>
-                <p style="margin-top: 0.8rem; font-size: 1.1rem; color: var(--text-sub);">Squash Crunch is based in:</p>
-                <div class="address-highlight">
-                    📍 52 Sunflower Street, Barangay Western Bicutan, Taguig City, Philippines
-                </div>
-                <p style="color: var(--text-sub); max-width: 650px; margin: 0 auto;">
-                    We aim to make our product accessible to students, young professionals, working individuals, families, and local residents who enjoy discovering new snack options.
-                </p>
+        <!-- Right: Let's Get Crunching Quick Order Builder -->
+        <div id="order-section" class="lg:col-span-6 bg-crunch-espresso text-white rounded-[2rem] p-8 sm:p-10 shadow-xl flex flex-col justify-between space-y-6">
+          <div class="space-y-3">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-squash-500/20 text-squash-300 font-extrabold text-xs tracking-widest uppercase">
+              LET'S GET CRUNCHING!
+            </span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">
+              Your Next Favorite Snack Is Waiting!
+            </h2>
+            <p class="text-stone-300 text-sm sm:text-base leading-relaxed">
+              Ready to experience a different kind of crunch? Explore our flavors, discover your favorite dip, and enjoy the unique taste of Squash Crunch!
+            </p>
+          </div>
+
+          <!-- Quick Order Form -->
+          <div class="bg-stone-900/90 border border-stone-700 rounded-2xl p-5 space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="order-flavor" class="block text-xs font-bold uppercase tracking-wider text-squash-300 mb-1.5">
+                  Select Flavor
+                </label>
+                <select id="order-flavor" onchange="updateOrderSummary()" class="w-full rounded-xl bg-stone-800 border border-stone-600 text-white px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-squash-400">
+                  <option value="Cheese">Cheese (₱65)</option>
+                  <option value="Barbecue">Barbecue (₱65)</option>
+                  <option value="Spicy Jalapeño">Spicy Jalapeño (₱65)</option>
+                  <option value="Assorted Pack">Assorted Flavors</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="order-dip" class="block text-xs font-bold uppercase tracking-wider text-squash-300 mb-1.5">
+                  Preferred Dip
+                </label>
+                <select id="order-dip" onchange="updateOrderSummary()" class="w-full rounded-xl bg-stone-800 border border-stone-600 text-white px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-squash-400">
+                  <option value="Garlic Mayo">Garlic Mayo</option>
+                  <option value="Cheese Dip">Cheese Dip</option>
+                  <option value="Ketchup">Ketchup</option>
+                  <option value="Plain Mayonnaise">Plain Mayonnaise</option>
+                </select>
+              </div>
             </div>
+
+            <div class="grid sm:grid-cols-2 gap-4 items-center">
+              <div>
+                <label for="order-qty" class="block text-xs font-bold uppercase tracking-wider text-squash-300 mb-1.5">
+                  Quantity (Packs)
+                </label>
+                <input id="order-qty" type="number" min="1" max="100" value="2" oninput="updateOrderSummary()" class="w-full rounded-xl bg-stone-800 border border-stone-600 text-white px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:border-squash-400" />
+              </div>
+
+              <div class="bg-stone-800/80 rounded-xl p-3 border border-stone-700 text-right">
+                <span class="block text-xs text-stone-400">Estimated Total</span>
+                <span id="order-total" class="font-display font-bold text-2xl text-squash-400">₱130</span>
+              </div>
+            </div>
+
+            <div>
+              <label for="order-message-preview" class="block text-xs font-bold uppercase tracking-wider text-stone-400 mb-1.5">
+                Ready-to-Send Order / Inquiry Message:
+              </label>
+              <textarea id="order-message-preview" rows="3" readonly class="w-full rounded-xl bg-stone-950 border border-stone-700 text-stone-200 p-3 text-xs leading-relaxed resize-none focus:outline-none"></textarea>
+            </div>
+
+            <button type="button" onclick="copyOrderMessage()" class="w-full bg-gradient-to-r from-squash-500 to-crunch-orange hover:from-squash-600 hover:to-orange-700 text-white font-bold py-3.5 px-5 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0 0 13.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 0 1-.75.75H9a.75.75 0 0 1-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 0 1-2.25 2.25H6.75A2.25 2.25 0 0 1 4.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 0 1 1.927-.184" />
+              </svg>
+              <span>Copy Order Message for Social Media DM</span>
+            </button>
+          </div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- Footer / CTA -->
-    <footer>
-        <div class="container">
-            <h2>LET'S GET CRUNCHING!</h2>
-            <p style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">Your Next Favorite Snack Is Waiting!</p>
-            <p style="color: #D4D4D8; max-width: 650px; margin: 0 auto;">Ready to experience a different kind of crunch? Explore our flavors, discover your favorite dip, and enjoy the unique taste of Squash Crunch!</p>
-            
-            <div class="social-links">
-                <!-- Replace # with your actual Facebook, Instagram, or TikTok links -->
-                <a href="#" class="social-btn">📘 Facebook Page</a>
-                <a href="#" class="social-btn">📸 Instagram</a>
-                <a href="#" class="social-btn">🎵 TikTok</a>
-                <a href="mailto:your-email@example.com" class="social-btn">✉️ Order / Inquiry</a>
-            </div>
-
-            <p style="font-weight: 800; letter-spacing: 0.6px; color: #FDE68A;">SQUASH CRUNCH – CRUNCH DIFFERENT, ENJOY EVERY BITE!</p>
-            <p style="font-size: 0.92rem; color: #A1A1AA; margin-top: 0.5rem;">For inquiries and orders, contact us through our official social media pages or provided contact details.</p>
-
-            <div class="copyright">
-                &copy; 2026 Squash Crunch. All Rights Reserved.
-            </div>
+  <!-- =========================================================
+       FOOTER
+  ========================================================= -->
+  <footer class="bg-crunch-espresso text-stone-300 border-t border-stone-800 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+      <div class="inline-flex items-center justify-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-squash-400 to-crunch-orange flex items-center justify-center">
+          <svg class="w-5 h-5 text-white" viewBox="0 0 36 36" fill="none">
+            <path d="M18 4L32 29C32.6 30.1 31.8 31.5 30.5 31.5H5.5C4.2 31.5 3.4 30.1 4 29L18 4Z" fill="#FDE68A" stroke="#78350F" stroke-width="2.5" stroke-linejoin="round"/>
+          </svg>
         </div>
-    </footer>
+        <span class="font-display font-bold text-xl text-white tracking-tight">
+          SQUASH CRUNCH – CRUNCH DIFFERENT, ENJOY EVERY BITE!
+        </span>
+      </div>
 
-    <script>
-        function toggleMenu() {
-            document.getElementById('navLinks').classList.toggle('active');
-        }
+      <p class="text-sm text-stone-400 max-w-xl mx-auto">
+        For inquiries and orders, contact us through our official social media pages or provided contact details.
+      </p>
 
-        function updateCombo() {
-            const chip = document.getElementById('chipSelect').value;
-            const dip = document.getElementById('dipSelect').value;
-            const result = document.getElementById('comboResult');
-            result.textContent = `✨ Awesome Combo: ${chip} Chips + ${dip}!`;
-        }
-    </script>
+      <p class="text-xs text-stone-500 pt-2">
+        52 Sunflower Street, Barangay Western Bicutan, Taguig City, Philippines • Retail Price: ₱65 per pack
+      </p>
+    </div>
+  </footer>
 
+  <!-- =========================================================
+       INTERACTIVE JAVASCRIPT
+  ========================================================= -->
+  <script>
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', !isHidden);
+      iconOpen.classList.toggle('hidden', isHidden);
+      iconClose.classList.toggle('hidden', !isHidden);
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // Toast Notification Helper (never uses alert())
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toast-message');
+      toastMessage.textContent = message;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3200);
+    }
+
+    // Combo Lab State & Tasting Descriptions
+    let selectedFlavor = 'Cheese';
+    let selectedDip = 'Garlic Mayo';
+
+    const pairingNotes = {
+      'Cheese|Garlic Mayo': 'Savory golden cheddar meets zesty, creamy garlic richness — an instant crowd-pleaser for movie nights and study breaks!',
+      'Cheese|Cheese Dip': 'Double the cheese, double the indulgence! Ultra-rich, velvety, and deeply savory with every crispy squash triangle.',
+      'Cheese|Ketchup': 'Sweet and tangy tomato notes balance out the creamy cheddar crunch for a nostalgic, kid-and-adult-approved treat.',
+      'Cheese|Plain Mayonnaise': 'Smooth and silky mayonnaise lets the savory baked squash and cheese seasoning shine effortlessly.',
+      'Barbecue|Garlic Mayo': 'Smoky backyard barbecue seasoning paired with cool, aromatic garlic mayo — bold, balanced, and super addictive!',
+      'Barbecue|Cheese Dip': 'Smoky hickory sweetness meets warm, rich cheese dip for a fiesta of flavor in every bite.',
+      'Barbecue|Ketchup': 'Tangy, sweet ketchup amplifies the smoky barbecue glaze on our golden baked squash chips.',
+      'Barbecue|Plain Mayonnaise': 'Creamy and smooth, softening the smoky barbecue kick for an easy, comforting snack experience.',
+      'Spicy Jalapeño|Garlic Mayo': 'Creamy garlic mayo cools down the lively jalapeño heat while keeping every bite packed with bold flavor!',
+      'Spicy Jalapeño|Cheese Dip': 'Spicy jalapeño + rich cheese dip = classic nacho-style perfection with a wholesome squash crunch!',
+      'Spicy Jalapeño|Ketchup': 'Sweet-and-spicy contrast! The tangy sweetness of ketchup plays off the adventurous jalapeño kick.',
+      'Spicy Jalapeño|Plain Mayonnaise': 'Smooth, creamy mayonnaise balances the bold jalapeño spice so you can keep crunching non-stop.'
+    };
+
+    function renderCombo() {
+      // Update Flavor Buttons
+      document.querySelectorAll('.combo-flavor-btn').forEach(btn => {
+        const isSelected = btn.dataset.flavor === selectedFlavor;
+        btn.className = isSelected
+          ? 'combo-flavor-btn px-4 py-2.5 rounded-xl font-bold text-sm transition-all bg-squash-500 text-crunch-espresso ring-2 ring-white'
+          : 'combo-flavor-btn px-4 py-2.5 rounded-xl font-bold text-sm transition-all bg-stone-800 text-stone-200 hover:bg-stone-700';
+      });
+
+      // Update Dip Buttons
+      document.querySelectorAll('.combo-dip-btn').forEach(btn => {
+        const isSelected = btn.dataset.dip === selectedDip;
+        btn.className = isSelected
+          ? 'combo-dip-btn px-4 py-2.5 rounded-xl font-bold text-sm transition-all bg-squash-500 text-crunch-espresso ring-2 ring-white'
+          : 'combo-dip-btn px-4 py-2.5 rounded-xl font-bold text-sm transition-all bg-stone-800 text-stone-200 hover:bg-stone-700';
+      });
+
+      // Update Result Card
+      document.getElementById('combo-title').textContent = `${selectedFlavor} Chips + ${selectedDip}`;
+      const key = `${selectedFlavor}|${selectedDip}`;
+      document.getElementById('combo-desc').textContent = pairingNotes[key] || 'A delicious custom Squash Crunch pairing!';
+    }
+
+    document.querySelectorAll('.combo-flavor-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedFlavor = btn.dataset.flavor;
+        renderCombo();
+      });
+    });
+
+    document.querySelectorAll('.combo-dip-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedDip = btn.dataset.dip;
+        renderCombo();
+      });
+    });
+
+    function selectComboFlavor(flavor) {
+      selectedFlavor = flavor;
+      renderCombo();
+      document.getElementById('combo-builder').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function selectComboDip(dip) {
+      selectedDip = dip;
+      renderCombo();
+      document.getElementById('combo-builder').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function applyComboToOrder() {
+      document.getElementById('order-flavor').value = selectedFlavor;
+      document.getElementById('order-dip').value = selectedDip;
+      updateOrderSummary();
+      document.getElementById('order-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast(`Added ${selectedFlavor} + ${selectedDip} to your order summary!`);
+    }
+
+    // Order Summary & Clipboard Copy
+    function updateOrderSummary() {
+      const flavor = document.getElementById('order-flavor').value;
+      const dip = document.getElementById('order-dip').value;
+      let qty = parseInt(document.getElementById('order-qty').value, 10);
+      if (isNaN(qty) || qty < 1) qty = 1;
+
+      const pricePerPack = 65;
+      const total = qty * pricePerPack;
+
+      document.getElementById('order-total').textContent = `₱${total.toLocaleString()}`;
+      document.getElementById('order-message-preview').value =
+        `Hi Squash Crunch! I'd like to order ${qty} pack(s) of Squash Crunch (${flavor}) with ${dip} dip (Estimated Total: ₱${total}). Please let me know how to confirm my order!`;
+    }
+
+    function copyOrderMessage() {
+      const textarea = document.getElementById('order-message-preview');
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('Order message copied! Paste it into our social media DM.');
+      } catch (err) {
+        showToast('Please select and copy the message box above.');
+      }
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCombo();
+      updateOrderSummary();
+    });
+  </script>
 </body>
 </html>
