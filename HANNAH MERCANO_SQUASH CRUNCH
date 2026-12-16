@@ -808,7 +808,8 @@
             </div>
             <div class="hero-visual">
                 <!-- REPLACE WITH YOUR OWN PHOTO: images/hero-chips.jpg -->
-               ![image alt](https://github.com/balot-boop/SQUASH_CRUNCH/blob/main/6bd40760-80b2-4207-975e-fc85677aaa92.jpg?raw=true)
+              <img src="https://github.com/balot-boop/SQUASH_CRUNCH/blob/6b66baa85726237e1d1a007c306861250e26ef5b/6bd40760-80b2-4207-975e-fc85677aaa92.jpg"
+
                 <div class="floating-price-tag">
                     <span>Baked Perfection</span>
                     <strong>₱65 / pack</strong>
@@ -902,7 +903,8 @@
                 <div class="flavor-card cheese">
                     <div class="flavor-img-wrap">
                         <!-- REPLACE WITH YOUR OWN PHOTO: images/flavor-cheese.jpg -->
-                        <img src="images/flavor-cheese.jpg" alt="Cheese Squash Crunch">
+                        <img src="images/https://github.com/balot-boop/SQUASH_CRUNCH/blob/6b66baa85726237e1d1a007c306861250e26ef5b/6bd40760-80b2-4207-975e-fc85677aaa92.jpg"
+" alt="Cheese Squash Crunch">
                     </div>
                     <div class="flavor-content">
                         <span class="flavor-tag tag-cheese">Creamy, Savory & Delicious</span>
