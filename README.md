@@ -1,22 +1,12 @@
 # SQUASH_CRUNCH
-<img width="1024" height="683" alt="CHIPBAG" src="https://github.com/user-attachments/assets/536fe4c6-cede-4f1b-a896-3a07f62d6139" />
-<img width="400" height="400" alt="DIP4" src="https://github.com/user-attachments/assets/cfaf4086-a09f-4ecf-9d06-c6b923c30e71" />
-<img width="500" height="500" alt="DIP3" src="https://github.com/user-attachments/assets/2f230cce-5e22-415e-af77-90a28a6f9351" />
-<img width="1024" height="1025" alt="DIP2" src="https://github.com/user-attachments/assets/1aa29466-2e22-4d9b-b409-080752990166" />
-<img width="1024" height="1024" alt="DIP1" src="https://github.com/user-attachments/assets/4650d595-29e5-418a-94fe-e731de444b08" />
-<img width="400" height="400" alt="CHIP7" src="https://github.com/user-attachments/assets/862691e8-d3aa-4d17-8792-11ac11beca18" />
-<img width="1290" height="860" alt="CHIP6" src="https://github.com/user-attachments/assets/2d7ba92c-f3a5-49fe-a4e6-ecb7c33e1be1" />
-<img width="1024" height="1024" alt="CHIP5" src="https://github.com/user-attachments/assets/63f906f6-c19e-4b14-97ea-d0a256d02c44" />
-<img width="1024" height="1024" alt="CHIP4" src="https://github.com/user-attachments/assets/8526ef19-0e66-48f3-b440-dcf718c4efec" />
-<img width="1179" height="860" alt="CHIP3" src="https://github.com/user-attachments/assets/8c861294-9736-4456-a76e-3f46956c51bb" />
-<img width="1290" height="860" alt="CHIP2" src="https://github.com/user-attachments/assets/73cfa17b-59f0-4c85-aa7b-d2943df791aa" />
-<img width="1223" height="860" alt="CHIP1" src="https://github.com/user-attachments/assets/b2b0758a-9bc5-498d-87a7-6ea09ddae597" />
 
 
 
-<!DOCTYPE html>
+
+
 <html lang="en">
 <head>
+
   
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
