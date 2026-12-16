@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Squash Crunch | Crunch Different</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --squash-gold: #F59E0B;
+            --squash-amber: #D97706;
+            --crunch-orange: #EA580C;
+            --crunch-red: #DC2626;
+            --leaf-green: #16A34A;
+            --leaf-dark: #14532D;
+            --cream-bg: #FFFDF7;
+            --warm-tint: #FEF3C7;
+            --dark-slate: #18181B;
+            --card-dark: #27272A;
+            --text-main: #1F2937;
+            --text-sub: #4B5563;
+            --shadow-soft: 0 12px 30px -8px rgba(217, 119, 6, 0.14);
+            --shadow-hover: 0 20px 40px -10px rgba(234, 88, 12, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--cream-bg);
+            color: var(--text-main);
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .display-font {
+            font-family: 'Fredoka', sans-serif;
+            letter-spacing: -0.01em;
+        }
+
+        /* Subtle Background Dot Pattern */
+        .bg-dots {
+            background-image: radial-gradient(rgba(217, 119, 6, 0.16) 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+        }
+
+        /* Floating Glass Navbar */
+        nav {
+            background: rgba(255, 253, 247, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(245, 158, 11, 0.15);
+            padding: 0.9rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.65rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--squash-amber), var(--crunch-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            -webkit-text-fill-color: initial;
+            font-size: 1.7rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2.5px;
+            bottom: -4px;
+            left: 0;
+            background: var(--crunch-orange);
+            border-radius: 2px;
+            transition: width 0.25s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--crunch-orange);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--squash-gold), var(--crunch-orange));
+            color: white !important;
+            padding: 0.55rem 1.3rem;
+            border-radius: 50px;
+            box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--text-main);
+        }
+
+        /* Hero Section */
+        .hero-wrapper {
+            background: radial-gradient(circle at 85% 20%, rgba(254, 215, 170, 0.65) 0%, transparent 45%),
+                        radial-gradient(circle at 10% 80%, rgba(254, 243, 199, 0.85) 0%, transparent 50%),
+                        linear-gradient(180deg, #FFFBEB 0%, #FFFDF7 100%);
+            position: relative;
+            padding: 4.5rem 5% 5.5rem 5%;
+        }
+
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 3.5rem;
+            align-items: center;
+        }
+
+        .pill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, #FEF3C7, #FFEDD5);
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            color: var(--crunch-orange);
+            padding: 0.45rem 1.1rem;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.82rem;
+            margin-bottom: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .hero h1 {
+            font-size: 3.4rem;
+            line-height: 1.12;
+            color: var(--dark-slate);
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--squash-amber), var(--crunch-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-tagline {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--leaf-green);
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            color: var(--text-sub);
+            margin-bottom: 1.1rem;
+            font-size: 1.06rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1.6rem;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--squash-gold), var(--crunch-orange));
+            color: white;
+            padding: 0.95rem 2.1rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.25s, box-shadow 0.25s;
+            box-shadow: 0 8px 20px rgba(234, 88, 12, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 26px rgba(234, 88, 12, 0.4);
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            background: white;
+            color: var(--text-main);
+            border: 2px solid #FDE68A;
+            padding: 0.9rem 1.9rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.25s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--squash-gold);
+            background: #FFFBEB;
+        }
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .hero-visual::before {
+            content: '';
+            position: absolute;
+            inset: -14px;
+            background: linear-gradient(135deg, var(--squash-gold), var(--crunch-orange));
+            border-radius: 32px;
+            transform: rotate(3deg);
+            z-index: 0;
+            opacity: 0.22;
+        }
+
+        .hero-visual img {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            border-radius: 26px;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.14);
+            object-fit: cover;
+            border: 5px solid white;
+            transition: transform 0.35s ease;
+        }
+
+        .hero-visual:hover img {
+            transform: scale(1.02) rotate(-1deg);
+        }
+
+        .floating-price-tag {
+            position: absolute;
+            bottom: -18px;
+            left: -18px;
+            z-index: 2;
+            background: var(--dark-slate);
+            color: white;
+            padding: 0.9rem 1.4rem;
+            border-radius: 18px;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+            border: 2px solid var(--squash-gold);
+            text-align: center;
+        }
+
+        .floating-price-tag span {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: #FDE68A;
+            font-weight: 700;
+        }
+
+        .floating-price-tag strong {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        /* Section Containers */
+        section {
+            padding: 5rem 5%;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 3.5rem auto;
+        }
+
+        .section-header h2 {
+            font-size: 2.6rem;
+            color: var(--dark-slate);
+            margin-bottom: 0.6rem;
+        }
+
+        .section-header p {
+            color: var(--text-sub);
+            font-size: 1.12rem;
+        }
+
+        /* About Section */
+        .about-section {
+            background: linear-gradient(180deg, #FFFFFF 0%, #FFFBEB 100%);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            gap: 3.5rem;
+            align-items: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: 24px;
+            box-shadow: var(--shadow-soft);
+            border: 4px solid #FEF3C7;
+        }
+
+        .about-text p {
+            margin-bottom: 1.1rem;
+            font-size: 1.06rem;
+            color: var(--text-sub);
+        }
+
+        .mv-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .mv-card {
+            background: white;
+            padding: 2.2rem;
+            border-radius: 22px;
+            box-shadow: var(--shadow-soft);
+            border-top: 6px solid var(--squash-gold);
+            transition: transform 0.25s;
+        }
+
+        .mv-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .mv-card.vision {
+            border-top-color: var(--leaf-green);
+        }
+
+        .mv-card h3 {
+            font-size: 1.55rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* What Makes Us Special */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem 1.5rem;
+            border-radius: 22px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(245, 158, 11, 0.15);
+            text-align: center;
+            transition: all 0.25s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-7px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--squash-gold);
+        }
+
+        .feature-icon-wrap {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 1.1rem auto;
+            background: linear-gradient(135deg, #FEF3C7, #FFEDD5);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark-slate);
+        }
+
+        .feature-card p {
+            font-size: 0.95rem;
+            color: var(--text-sub);
+        }
+
+        /* Flavors Section */
+        .flavors-section {
+            background: linear-gradient(180deg, #FFF7ED 0%, #FFFBEB 100%);
+        }
+
+        .flavors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 2.2rem;
+        }
+
+        .flavor-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .flavor-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .flavor-card.cheese:hover { border-color: #F59E0B; }
+        .flavor-card.bbq:hover { border-color: #EA580C; }
+        .flavor-card.jalapeno:hover { border-color: #16A34A; }
+
+        .flavor-img-wrap {
+            position: relative;
+            height: 240px;
+            overflow: hidden;
+        }
+
+        .flavor-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .flavor-card:hover .flavor-img-wrap img {
+            transform: scale(1.06);
+        }
+
+        .flavor-content {
+            padding: 1.8rem;
+        }
+
+        .flavor-tag {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 0.35rem 0.9rem;
+            border-radius: 50px;
+            margin-bottom: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .tag-cheese { background: #FEF3C7; color: #B45309; }
+        .tag-bbq { background: #FFEDD5; color: #C2410C; }
+        .tag-jalapeno { background: #DCFCE7; color: #15803D; }
+
+        .flavor-content h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Dips Section */
+        .dips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.6rem;
+        }
+
+        .dip-card {
+            background: white;
+            border-radius: 22px;
+            padding: 1.2rem;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(245, 158, 11, 0.15);
+            text-align: center;
+            transition: transform 0.25s;
+        }
+
+        .dip-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .dip-card img {
+            width: 100%;
+            height: 175px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin-bottom: 1rem;
+        }
+
+        .dip-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.35rem;
+            color: var(--crunch-orange);
+        }
+
+        /* Interactive Combo Matcher */
+        .combo-box {
+            margin-top: 3rem;
+            background: linear-gradient(135deg, #FEF3C7, #FFEDD5);
+            border: 2px dashed var(--squash-gold);
+            border-radius: 22px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .combo-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 1.2rem 0;
+        }
+
+        .combo-controls select {
+            padding: 0.7rem 1.2rem;
+            border-radius: 12px;
+            border: 2px solid var(--squash-gold);
+            font-family: inherit;
+            font-weight: 600;
+            background: white;
+            color: var(--dark-slate);
+            cursor: pointer;
+        }
+
+        .combo-result {
+            font-weight: 700;
+            color: var(--crunch-orange);
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Dark Metallic Product Showcase */
+        .product-section {
+            background: linear-gradient(135deg, #18181B 0%, #27272A 100%);
+            color: white;
+        }
+
+        .product-box {
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            gap: 3.5rem;
+            align-items: center;
+        }
+
+        .product-img-card {
+            background: linear-gradient(145deg, #3F3F46, #18181B);
+            padding: 1.5rem;
+            border-radius: 28px;
+            border: 1px solid rgba(255,255,255,0.12);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+        }
+
+        .product-img-card img {
+            width: 100%;
+            border-radius: 20px;
+            display: block;
+        }
+
+        .product-details h2 {
+            font-size: 2.6rem;
+            color: white;
+            margin-bottom: 0.8rem;
+        }
+
+        .product-details p {
+            color: #D4D4D8;
+            font-size: 1.05rem;
+        }
+
+        .specs-list {
+            list-style: none;
+            margin-top: 1.8rem;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1.6rem;
+            border-radius: 20px;
+        }
+
+        .specs-list li {
+            padding: 0.7rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            font-size: 0.98rem;
+        }
+
+        .specs-list li:last-child {
+            border-bottom: none;
+        }
+
+        .specs-list strong {
+            color: #FDE68A;
+        }
+
+        .price-badge {
+            background: linear-gradient(135deg, var(--squash-gold), var(--crunch-orange));
+            color: white;
+            padding: 0.25rem 0.9rem;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.15rem;
+        }
+
+        /* Why Choose & Occasions Banner */
+        .why-banner {
+            background: linear-gradient(135deg, var(--squash-amber) 0%, var(--crunch-orange) 60%, var(--crunch-red) 100%);
+            color: white;
+            border-radius: 30px;
+            padding: 4rem 2.5rem;
+            text-align: center;
+            box-shadow: 0 20px 45px rgba(234, 88, 12, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .why-banner h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .occasions-pills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.9rem;
+            margin-top: 2.2rem;
+        }
+
+        .pill {
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(6px);
+            padding: 0.65rem 1.4rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        /* Location Card */
+        .location-card {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 26px;
+            box-shadow: var(--shadow-soft);
+            border: 2px solid #FEF3C7;
+            text-align: center;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .address-highlight {
+            display: inline-block;
+            background: #FFFBEB;
+            border: 1px solid #FDE68A;
+            padding: 1rem 1.8rem;
+            border-radius: 16px;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--crunch-orange);
+            margin: 1.2rem 0;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(180deg, #18181B 0%, #09090B 100%);
+            color: #F4F4F5;
+            text-align: center;
+            padding: 4.5rem 5% 2rem 5%;
+        }
+
+        footer h2 {
+            background: linear-gradient(135deg, #FDE68A, var(--squash-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .social-links {
+            margin: 2.2rem 0;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            background: linear-gradient(135deg, var(--squash-gold), var(--crunch-orange));
+            color: white;
+            padding: 0.8rem 1.7rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 6px 18px rgba(234, 88, 12, 0.3);
+        }
+
+        .social-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px rgba(234, 88, 12, 0.45);
+        }
+
+        .copyright {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #27272A;
+            font-size: 0.9rem;
+            color: #A1A1AA;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 850px) {
+            .menu-toggle { display: block; }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #FFFDF7;
+                padding: 1.5rem;
+                box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+                border-bottom: 2px solid #FDE68A;
+            }
+            .nav-links.active { display: flex; }
+            .hero, .about-grid, .mv-grid, .product-box {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 { font-size: 2.5rem; }
+            .floating-price-tag { left: 12px; bottom: -14px; }
+        }
+    </style>
+</head>
+<body class="bg-dots">
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo"><span class="logo-icon">🎃</span> SQUASH CRUNCH</a>
+        <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle Menu">☰</button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about" onclick="toggleMenu()">About</a></li>
+            <li><a href="#special" onclick="toggleMenu()">Why Us</a></li>
+            <li><a href="#flavors" onclick="toggleMenu()">Flavors</a></li>
+            <li><a href="#dips" onclick="toggleMenu()">Dips</a></li>
+            <li><a href="#product" onclick="toggleMenu()">Product</a></li>
+            <li><a href="#find-us" class="nav-cta" onclick="toggleMenu()">Order / Find Us</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-wrapper">
+        <header class="hero">
+            <div class="hero-text">
+                <span class="pill-badge">✨ Crunch Different. A Little Squash, A Lot of Flavor!</span>
+                <h1>Discover a New Way to Enjoy Your <span>Favorite Snack!</span></h1>
+                <p class="hero-tagline">Who says squash can't be crunchy?</p>
+                <p>Experience a unique snacking adventure with <strong>Squash Crunch</strong>, a delicious squash-based baked snack that brings together crispiness, exciting flavors, and enjoyable bites.</p>
+                <p>Made with squash and transformed into golden, triangular chips, Squash Crunch offers a creative twist on your usual snack favorites.</p>
+                <p><strong>Choose your flavor. Find your crunch. Enjoy every bite!</strong></p>
+                <div class="hero-actions">
+                    <a href="#flavors" class="btn-primary">Explore Our Flavors</a>
+                    <a href="#product" class="btn-secondary">View Pack Details</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <!-- REPLACE WITH YOUR OWN PHOTO: images/hero-chips.jpg -->
+                <img src="images/hero-chips.jpg" alt="Golden triangular Squash Crunch chips">
+                <div class="floating-price-tag">
+                    <span>Baked Perfection</span>
+                    <strong>₱65 / pack</strong>
+                </div>
+            </div>
+        </header>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="pill-badge">About Squash Crunch</span>
+                <h2>More Than Just an Ordinary Snack!</h2>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-img">
+                    <!-- REPLACE WITH YOUR OWN PHOTO: images/about-squash.jpg -->
+                    <img src="images/about-squash.jpg" alt="Fresh squash and baked chips">
+                </div>
+                <div class="about-text">
+                    <p><strong>Squash Crunch</strong> is a vegetable-based baked snack made primarily from squash, carefully prepared and shaped into thin triangular pieces before baking them to crispy perfection.</p>
+                    <p>Created to offer something different in the snack market, Squash Crunch combines the familiar goodness of squash with the fun and satisfying experience of eating crunchy chips.</p>
+                    <p>Whether you're enjoying a break, spending time with friends, or simply craving something flavorful, Squash Crunch is ready to make your snack time more exciting!</p>
+                </div>
+            </div>
+
+            <div class="mv-grid">
+                <div class="mv-card">
+                    <h3>🎯 Our Mission</h3>
+                    <p>To introduce an innovative and enjoyable snack that transforms squash into a delicious product while providing customers with exciting flavors and an alternative to conventional chips.</p>
+                </div>
+                <div class="mv-card vision">
+                    <h3>🌟 Our Vision</h3>
+                    <p>To become a recognized and trusted snack brand known for creativity, quality, and flavorful products that bring enjoyment to every customer.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What Makes Us Special -->
+    <section id="special">
+        <div class="container">
+            <div class="section-header">
+                <span class="pill-badge">What Makes Squash Crunch Special?</span>
+                <h2>The Crunch That Makes a Difference!</h2>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon-wrap">🎃</div>
+                    <h3>1. Squash-Based Goodness</h3>
+                    <p>Made primarily with squash, giving a familiar vegetable a fun and delicious twist.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-wrap">🔥</div>
+                    <h3>2. Baked, Not Deep-Fried</h3>
+                    <p>Our chips are baked to achieve their crispy texture, offering a different way to enjoy a crunchy snack.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-wrap">🌶️</div>
+                    <h3>3. Exciting Flavor Choices</h3>
+                    <p>Enjoy three delicious flavors that suit different taste preferences.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-wrap">🤝</div>
+                    <h3>4. Perfect for Sharing</h3>
+                    <p>A convenient snack to enjoy during breaks, gatherings, movie nights, and bonding moments.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-wrap">🥣</div>
+                    <h3>5. Delicious with Every Dip</h3>
+                    <p>Make every bite more exciting with our selection of dipping sauces.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flavors Section -->
+    <section id="flavors" class="flavors-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="pill-badge">Explore Our Flavors</span>
+                <h2>Three Flavors. Endless Reasons to Crunch!</h2>
+                <p>Which flavor matches your cravings?</p>
+            </div>
+
+            <div class="flavors-grid">
+                <!-- Cheese -->
+                <div class="flavor-card cheese">
+                    <div class="flavor-img-wrap">
+                        <!-- REPLACE WITH YOUR OWN PHOTO: images/flavor-cheese.jpg -->
+                        <img src="images/flavor-cheese.jpg" alt="Cheese Squash Crunch">
+                    </div>
+                    <div class="flavor-content">
+                        <span class="flavor-tag tag-cheese">Creamy, Savory & Delicious</span>
+                        <h3>CHEESE</h3>
+                        <p>Enjoy the familiar and satisfying taste of cheese in every crispy bite. Perfect for those who love a rich and savory flavor.</p>
+                    </div>
+                </div>
+
+                <!-- Barbecue -->
+                <div class="flavor-card bbq">
+                    <div class="flavor-img-wrap">
+                        <!-- REPLACE WITH YOUR OWN PHOTO: images/flavor-bbq.jpg -->
+                        <img src="images/flavor-bbq.jpg" alt="Barbecue Squash Crunch">
+                    </div>
+                    <div class="flavor-content">
+                        <span class="flavor-tag tag-bbq">Smoky & Flavorful</span>
+                        <h3>BARBECUE</h3>
+                        <p>Experience a delicious barbecue-inspired taste with a savory twist that makes every bite enjoyable.</p>
+                    </div>
+                </div>
+
+                <!-- Spicy Jalapeno -->
+                <div class="flavor-card jalapeno">
+                    <div class="flavor-img-wrap">
+                        <!-- REPLACE WITH YOUR OWN PHOTO: images/flavor-jalapeno.jpg -->
+                        <img src="images/flavor-jalapeno.jpg" alt="Spicy Jalapeño Squash Crunch">
+                    </div>
+                    <div class="flavor-content">
+                        <span class="flavor-tag tag-jalapeno">Bold with a Spicy Kick</span>
+                        <h3>SPICY JALAPEÑO</h3>
+                        <p>For those who love a little excitement, this flavor brings a spicy kick that makes snack time more adventurous.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dips Section -->
+    <section id="dips">
+        <div class="container">
+            <div class="section-header">
+                <span class="pill-badge">Dip Into Deliciousness</span>
+                <h2>Every Crunch Deserves a Perfect Dip!</h2>
+                <p>Make your Squash Crunch experience even better with our dipping options! Mix, match, and discover your favorite combination!</p>
+            </div>
+
+            <div class="dips-grid">
+                <div class="dip-card">
+                    <!-- REPLACE WITH YOUR OWN PHOTO: images/dip-garlic-mayo.jpg -->
+                    <img src="images/dip-garlic-mayo.jpg" alt="Garlic Mayo Dip">
+                    <h3>GARLIC MAYO</h3>
+                    <p>A creamy dip with a delicious garlic flavor.</p>
+                </div>
+                <div class="dip-card">
+                    <!-- REPLACE WITH YOUR OWN PHOTO: images/dip-cheese.jpg -->
+                    <img src="images/dip-cheese.jpg" alt="Cheese Dip">
+                    <h3>CHEESE DIP</h3>
+                    <p>A rich and savory companion for your crispy chips.</p>
+                </div>
+                <div class="dip-card">
+                    <!-- REPLACE WITH YOUR OWN PHOTO: images/dip-ketchup.jpg -->
+                    <img src="images/dip-ketchup.jpg" alt="Ketchup Dip">
+                    <h3>KETCHUP</h3>
+                    <p>A classic, sweet, and tangy favorite.</p>
+                </div>
+                <div class="dip-card">
+                    <!-- REPLACE WITH YOUR OWN PHOTO: images/dip-plain-mayo.jpg -->
+                    <img src="images/dip-plain-mayo.jpg" alt="Plain Mayonnaise Dip">
+                    <h3>PLAIN MAYONNAISE</h3>
+                    <p>Smooth and creamy, perfect for a simple dipping experience.</p>
+                </div>
+            </div>
+
+            <!-- Interactive Flavor + Dip Matcher -->
+            <div class="combo-box">
+                <h3>🥣 Try Our Crunch & Dip Combo Matcher!</h3>
+                <p>Pick a chip flavor and a dipping sauce to see your custom snack pairing:</p>
+                <div class="combo-controls">
+                    <select id="chipSelect" onchange="updateCombo()">
+                        <option value="Cheese">🧀 Cheese Chips</option>
+                        <option value="Barbecue">🔥 Barbecue Chips</option>
+                        <option value="Spicy Jalapeño">🌶️ Spicy Jalapeño Chips</option>
+                    </select>
+                    <select id="dipSelect" onchange="updateCombo()">
+                        <option value="Garlic Mayo">🧄 Garlic Mayo Dip</option>
+                        <option value="Cheese Dip">🧀 Cheese Dip</option>
+                        <option value="Ketchup">🍅 Ketchup</option>
+                        <option value="Plain Mayonnaise">🥄 Plain Mayonnaise</option>
+                    </select>
+                </div>
+                <div class="combo-result" id="comboResult">
+                    ✨ Ultimate Savory Pairing: Cheese Chips + Garlic Mayo Dip!
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Info Section (Dark Metallic Theme matching Silver Pouch) -->
+    <section id="product" class="product-section">
+        <div class="container">
+            <div class="product-box">
+                <div class="product-img-card">
+                    <!-- REPLACE WITH YOUR OWN PHOTO: images/product-pouch.jpg -->
+                    <img src="images/product-pouch.jpg" alt="Squash Crunch Silver Stand-up Ziplock Pouch">
+                </div>
+                <div class="product-details">
+                    <span class="pill-badge">Our Product</span>
+                    <h2>Small Pack, Big Crunch!</h2>
+                    <p>Squash Crunch is packed in a convenient silver metallized stand-up pouch with a ziplock feature to help keep the product properly stored after opening.</p>
+                    
+                    <ul class="specs-list">
+                        <li><strong>Product Name:</strong> <span>Squash Crunch</span></li>
+                        <li><strong>Product Type:</strong> <span>Squash-Based Baked Snack</span></li>
+                        <li><strong>Shape:</strong> <span>Triangular Chips</span></li>
+                        <li><strong>Available Flavors:</strong> <span>Cheese, Barbecue, Spicy Jalapeño</span></li>
+                        <li><strong>Packaging:</strong> <span>Silver Metallized Stand-Up Ziplock Pouch</span></li>
+                        <li><strong>Dimensions:</strong> <span>13 cm × 21 cm × 4 cm</span></li>
+                        <li><strong>Retail Price:</strong> <span class="price-badge">₱65 per pack</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose & Occasions -->
+    <section>
+        <div class="container">
+            <div class="why-banner">
+                <h2>Why Choose Squash Crunch? A Different Kind of Crunch!</h2>
+                <p style="max-width: 760px; margin: 1rem auto; font-size: 1.12rem; opacity: 0.95;">
+                    Looking for something different from your usual chips? Squash Crunch brings a creative combination of squash, crispiness, and flavorful seasonings in one convenient snack. It's a product designed for people who enjoy discovering new flavors and trying something unique.
+                </p>
+                <p style="font-weight: 800; font-size: 1.35rem; margin-top: 1.2rem;">Not your ordinary chips. It's Squash Crunch!</p>
+                
+                <div class="occasions-pills">
+                    <span class="pill">📚 Study & Work Breaks</span>
+                    <span class="pill">🎬 Movie Nights</span>
+                    <span class="pill">🎉 Friend Gatherings</span>
+                    <span class="pill">👨‍👩‍👧‍👦 Family Bonding</span>
+                    <span class="pill">🎒 On-the-Go Snacking</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Where to Find Us -->
+    <section id="find-us">
+        <div class="container">
+            <div class="location-card">
+                <span class="pill-badge">Where To Find Us</span>
+                <h2>Bringing the Crunch Closer to You!</h2>
+                <p style="margin-top: 0.8rem; font-size: 1.1rem; color: var(--text-sub);">Squash Crunch is based in:</p>
+                <div class="address-highlight">
+                    📍 52 Sunflower Street, Barangay Western Bicutan, Taguig City, Philippines
+                </div>
+                <p style="color: var(--text-sub); max-width: 650px; margin: 0 auto;">
+                    We aim to make our product accessible to students, young professionals, working individuals, families, and local residents who enjoy discovering new snack options.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / CTA -->
+    <footer>
+        <div class="container">
+            <h2>LET'S GET CRUNCHING!</h2>
+            <p style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">Your Next Favorite Snack Is Waiting!</p>
+            <p style="color: #D4D4D8; max-width: 650px; margin: 0 auto;">Ready to experience a different kind of crunch? Explore our flavors, discover your favorite dip, and enjoy the unique taste of Squash Crunch!</p>
+            
+            <div class="social-links">
+                <!-- Replace # with your actual Facebook, Instagram, or TikTok links -->
+                <a href="#" class="social-btn">📘 Facebook Page</a>
+                <a href="#" class="social-btn">📸 Instagram</a>
+                <a href="#" class="social-btn">🎵 TikTok</a>
+                <a href="mailto:your-email@example.com" class="social-btn">✉️ Order / Inquiry</a>
+            </div>
+
+            <p style="font-weight: 800; letter-spacing: 0.6px; color: #FDE68A;">SQUASH CRUNCH – CRUNCH DIFFERENT, ENJOY EVERY BITE!</p>
+            <p style="font-size: 0.92rem; color: #A1A1AA; margin-top: 0.5rem;">For inquiries and orders, contact us through our official social media pages or provided contact details.</p>
+
+            <div class="copyright">
+                &copy; 2026 Squash Crunch. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        function updateCombo() {
+            const chip = document.getElementById('chipSelect').value;
+            const dip = document.getElementById('dipSelect').value;
+            const result = document.getElementById('comboResult');
+            result.textContent = `✨ Awesome Combo: ${chip} Chips + ${dip}!`;
+        }
+    </script>
+
+</body>
+</html>
